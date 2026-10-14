@@ -7,8 +7,10 @@ Pipeline:
   3. SORT           -> order by user's chosen sort (recent / price high / low)
 """
 
+import csv
+import os
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime
 from enum import Enum
 from typing import List, Optional, Tuple
 
@@ -26,6 +28,7 @@ IMPORTANCE_WEIGHTS = {
     "utility_electricity":     8,
     "utility_wifi":            6,
 }
+WEIGHTS = IMPORTANCE_WEIGHTS
 
 
 #fixed values: filter doc
@@ -287,8 +290,101 @@ def match_listings(listings: List[Listing], prefs: UserPreferences) -> List[Tupl
     return _sort_scored(scored, prefs.sort_by)
 
 
+def _parse_bool(val: Optional[str]) -> Optional[bool]:
+    if val is None or val.strip() == "":
+        return None
+    cleaned = val.strip().lower()
+    if cleaned in ("true", "1", "t", "yes", "y"):
+        return True
+    if cleaned in ("false", "0", "f", "no", "n"):
+        return False
+    return None
+
+
+def _parse_date(val: Optional[str]) -> Optional[date]:
+    if not val or val.strip() == "":
+        return None
+    val = val.strip()
+    for fmt in ("%Y-%m-%d", "%m/%d/%Y", "%Y/%m/%d"):
+        try:
+            return datetime.strptime(val, fmt).date()
+        except ValueError:
+            continue
+    raise ValueError(f"Could not parse date: {val}")
+
+
+def load_listings_from_csv(csv_path: Optional[str] = None) -> List[Listing]:
+    """Helper to load listings from CSV (defaults to test/mock_listings.csv)."""
+    if csv_path is None:
+        csv_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "test", "mock_listings.csv")
+
+    listings: List[Listing] = []
+    with open(csv_path, mode="r", encoding="utf-8-sig") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            area_val = row.get("area", "").strip()
+            area_enum = None
+            if area_val:
+                try:
+                    area_enum = Area(area_val)
+                except ValueError:
+                    for a in Area:
+                        if a.value.lower() == area_val.lower():
+                            area_enum = a
+                            break
+
+            rental_type_val = row.get("rental_type", "").strip()
+            rental_type_enum = None
+            if rental_type_val:
+                try:
+                    rental_type_enum = RentalType(rental_type_val)
+                except ValueError:
+                    for rt in RentalType:
+                        if rt.value.lower() == rental_type_val.lower():
+                            rental_type_enum = rt
+                            break
+
+            price_str = row.get("price_per_person", "").strip()
+            price_val = float(price_str) if price_str else None
+
+            beds_str = row.get("bedrooms", "").strip()
+            beds_val = int(beds_str) if beds_str else None
+
+            baths_str = row.get("bathrooms", "").strip()
+            baths_val = float(baths_str) if baths_str else None
+
+            scraped_at_val = _parse_date(row.get("scraped_at"))
+            if scraped_at_val is None:
+                scraped_at_val = date.today()
+
+            listing = Listing(
+                listing_id=row["listing_id"].strip(),
+                source_url=row.get("source_url", "").strip(),
+                scraped_at=scraped_at_val,
+                price_per_person=price_val,
+                bedrooms=beds_val,
+                bathrooms=baths_val,
+                lease_start=_parse_date(row.get("lease_start")),
+                lease_end=_parse_date(row.get("lease_end")),
+                area=area_enum,
+                rental_type=rental_type_enum,
+                has_washer_dryer=_parse_bool(row.get("has_washer_dryer")),
+                has_ac=_parse_bool(row.get("has_ac")),
+                has_heating=_parse_bool(row.get("has_heating")),
+                has_parking=_parse_bool(row.get("has_parking")),
+                is_furnished=_parse_bool(row.get("is_furnished")),
+                has_gym=_parse_bool(row.get("has_gym")),
+                water_covered=_parse_bool(row.get("water_covered")),
+                electricity_covered=_parse_bool(row.get("electricity_covered")),
+                wifi_covered=_parse_bool(row.get("wifi_covered")),
+            )
+            listings.append(listing)
+
+    return listings
+
+
 # --------------------------------------------------------------------------
- #TEST — run `python matching_algorithm.py` to see it work on mock data
+# TEST — run `python matching.py` to see it work on mock data
 # --------------------------------------------------------------------------
 if __name__ == "__main__":
     sample_listings = [

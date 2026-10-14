@@ -1,0 +1,36 @@
+listing_id,title,address,area,rental_type,price_per_person,total_rent,bedrooms,bathrooms,lease_start,lease_end,has_washer_dryer,has_ac,has_heating,has_parking,is_furnished,has_gym,water_covered,electricity_covered,wifi_covered,scraped_at,source_url
+L001,Modern Collegetown 3BR Flat,312 College Ave,Collegetown,Leased,1250,3750,3,2.0,2026-08-15,2027-08-14,True,True,True,False,True,False,True,False,True,2026-10-14,https://rentcollegepads.com/listings/L001
+L002,Eddy Street Budget Studio,204 Eddy St,Collegetown,Leased,950,950,1,1.0,2026-08-01,2027-05-31,False,False,True,False,False,False,True,True,False,2026-10-13,https://ithacarents.com/listings/L002
+L003,Dryden Road Luxury 4BR Penthouse,407 Dryden Rd,Collegetown,Leased,2150,8600,4,3.0,2026-08-15,2027-08-14,True,True,True,True,True,True,True,False,True,2026-10-12,https://apartments.com/listings/L003
+L004,Collegetown Spring Semester Sublet,114 Catherine St,Collegetown,Sublet,850,1700,2,1.0,2027-01-15,2027-05-31,True,False,True,False,True,False,True,True,True,2026-10-11,https://craigslist.org/ith/L004
+L005,Linden Ave 5BR Victorian House,214 Linden Ave,Collegetown,Leased,1100,5500,5,2.5,2026-08-10,2027-08-09,True,False,True,True,True,False,False,False,True,2026-10-10,https://rentcollegepads.com/listings/L005
+L006,Quiet North Campus 2BR Flat,24 Thurston Ave,North Campus,Leased,980,1960,2,1.0,2026-08-20,2027-05-25,False,False,True,True,False,False,True,False,False,2026-10-14,https://ithacarents.com/listings/L006
+L007,Triphammer Spacious 4BR Family Suite,150 Triphammer Rd,North Campus,Leased,1350,5400,4,2.0,2026-08-15,2027-08-14,True,True,True,True,True,False,True,False,True,2026-10-09,https://apartments.com/listings/L007
+L008,Highland Park Modern 1BR,810 Highland Rd,North Campus,Leased,1600,1600,1,1.0,2026-08-01,2027-07-31,True,True,True,True,True,True,True,True,True,2026-10-08,https://apartments.com/listings/L008
+L009,Wait Ave Co-op Share Room,308 Wait Ave,North Campus,Sublet,650,2600,4,2.0,2026-08-25,2026-12-20,False,False,True,False,True,False,True,True,True,2026-10-07,https://craigslist.org/ith/L009
+L010,Thurston Ave Large 6BR House,210 Thurston Ave,North Campus,Leased,920,5520,6,3.5,2026-08-15,2027-08-14,True,False,True,True,False,False,False,False,False,2026-10-06,https://ithacarents.com/listings/L010
+L011,Stewart Ave Historic 3BR Townhome,405 Stewart Ave,West Campus,Leased,1150,3450,3,1.5,2026-08-15,2027-08-14,True,False,True,False,False,False,True,False,True,2026-10-14,https://rentcollegepads.com/listings/L011
+L012,University Ave Cornell Slope Studio,614 University Ave,West Campus,Leased,1450,1450,1,1.0,2026-08-01,2027-07-31,False,True,True,False,True,False,True,True,True,2026-10-05,https://apartments.com/listings/L012
+L013,West Campus Scenic 4BR Duplex,515 Stewart Ave,West Campus,Leased,1300,5200,4,2.0,2026-08-15,2027-05-31,True,True,True,True,True,False,True,False,False,2026-10-04,https://ithacarents.com/listings/L013
+L014,West Campus Summer Sublet,705 Stewart Ave,West Campus,Sublet,750,2250,3,1.0,2026-06-01,2026-08-15,True,True,False,False,True,False,True,True,True,2026-10-03,https://craigslist.org/ith/L014
+L015,Edgemoor Lane Luxury 2BR,112 Edgemoor Ln,West Campus,Leased,2200,4400,2,2.0,2026-08-15,2027-08-14,True,True,True,True,True,True,True,True,True,2026-10-02,https://apartments.com/listings/L015
+L016,South Hill Sunny 2BR Flat,212 Hudson St,South Campus,Leased,1050,2100,2,1.0,2026-08-15,2027-08-14,True,False,True,True,True,False,True,False,True,2026-10-14,https://ithacarents.com/listings/L016
+L017,Maplewood Commons 4BR Apartment,88 Maple Ave,South Campus,Leased,895,3580,4,2.0,2026-08-01,2027-07-31,True,True,True,True,True,True,True,False,True,2026-10-01,https://rentcollegepads.com/listings/L017
+L018,Coddington Road 3BR House,410 Coddington Rd,South Campus,Leased,780,2340,3,1.5,2026-08-15,2027-05-31,True,False,True,True,False,False,False,False,False,2026-09-30,https://ithacarents.com/listings/L018
+L019,Kendall Day Sublet 1BR in 3BR,105 Kendall Ave,South Campus,Sublet,700,2100,3,1.0,2027-01-10,2027-05-20,False,False,True,True,True,False,True,True,True,2026-09-29,https://craigslist.org/ith/L019
+L020,Mitchell Street Garden 1BR,930 Mitchell St,South Campus,Leased,1200,1200,1,1.0,2026-08-15,2027-08-14,False,True,True,True,False,False,True,False,True,2026-09-28,https://ithacarents.com/listings/L020
+L021,Commons Loft on State Street,118 E State St,Downtown,Leased,1480,1480,1,1.0,2026-08-01,2027-07-31,True,True,True,False,True,True,False,False,True,2026-10-14,https://apartments.com/listings/L021
+L022,Cascadilla Creek 2BR Loft,16 Cascadilla St,Downtown,Sublet,1725,3450,2,2.0,2027-01-01,2027-05-31,True,True,True,True,True,False,True,True,True,2026-10-13,https://craigslist.org/ith/L022
+L023,Fall Creek Charming 1BR,509 N Aurora St,Downtown,Leased,1125,1125,1,1.0,2026-08-15,2027-08-14,False,False,True,False,False,False,True,False,False,2026-10-10,https://ithacarents.com/listings/L023
+L024,West Seneca Carriage House,302 W Seneca St,Downtown,Leased,1320,2640,2,1.0,2026-08-15,2027-05-31,True,True,True,True,False,False,True,False,True,2026-10-08,https://apartments.com/listings/L024
+L025,Cayuga Street Budget 3BR,415 N Cayuga St,Downtown,Leased,850,2550,3,1.0,2026-08-15,2027-08-14,False,False,True,False,False,False,True,False,False,2026-10-05,https://ithacarents.com/listings/L025
+L026,Downtown Luxury Highrise 2BR,201 S Cayuga St,Downtown,Leased,2400,4800,2,2.0,2026-08-01,2027-07-31,True,True,True,True,True,True,True,True,True,2026-10-12,https://apartments.com/listings/L026
+L027,Buffalo Street Extended Lease 3BR,310 E Buffalo St,Collegetown,Leased,1500,4500,3,2.0,2026-05-15,2027-08-14,True,True,True,False,True,False,True,False,True,2026-10-11,https://rentcollegepads.com/listings/L027
+L028,Collegetown 1BR Penthouse,109 Dryden Rd,Collegetown,Leased,2000,2000,1,1.0,2026-08-15,2027-08-14,True,True,True,False,True,True,True,False,True,2026-10-09,https://apartments.com/listings/L028
+L029,Stewart Ave Calendar Year 2BR,600 Stewart Ave,West Campus,Leased,1200,2400,2,1.0,2027-01-01,2027-12-31,False,False,True,True,False,False,True,False,False,2026-10-04,https://ithacarents.com/listings/L029
+L030,Fall Sublet North Campus Room,115 Dearborn Pl,North Campus,Sublet,720,720,1,1.0,2026-08-20,2026-12-22,False,False,True,False,True,False,True,True,True,2026-10-03,https://craigslist.org/ith/L030
+L031,May to August Summer Co-op,201 Oak Ave,Collegetown,Sublet,600,1800,3,1.0,2026-05-20,2026-08-10,False,False,False,False,True,False,True,True,False,2026-09-25,https://craigslist.org/ith/L031
+L032,Incomplete Listing Missing Price,500 University Ave,West Campus,Leased,,2800,2,1.0,2026-08-15,2027-08-14,True,False,True,False,False,False,True,False,False,2026-09-20,https://example.com/listings/L032
+L033,Incomplete Listing Missing Dates,120 Heights Ct,North Campus,Leased,1100,2200,2,1.0,,,False,True,True,True,False,False,False,False,False,2026-09-18,https://example.com/listings/L033
+L034,Incomplete Listing Missing Area,Unknown Road,,Sublet,900,900,1,1.0,2027-01-15,2027-05-31,True,False,True,False,True,False,True,True,True,2026-09-15,https://example.com/listings/L034
+L035,Boundary Exact Thousand 2BR,220 Eddy St,Collegetown,Leased,1000,2000,2,1.0,2026-08-15,2027-08-14,True,False,True,False,True,False,True,False,True,2026-10-14,https://rentcollegepads.com/listings/L035

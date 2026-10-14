@@ -286,14 +286,32 @@ Deliberately left out so we can ship something testable:
 ## 10. File Layout
 
 ```
-matching.py
-├── WEIGHTS                  # tunable scoring weights
-├── Area, RentalType, SortBy # enums
-├── Listing                  # scraped-listing data shape
-├── UserPreferences          # filter-UI output shape
-├── passes_hard_filters()    # step 1
-├── score_listing()          # step 2
-├── _sort_scored()           # step 3
-├── match_listings()         # main entry point (ties the 3 steps together)
-└── __main__                 # runnable demo with mock data
+info4125_housing_hub/
+├── matching.py                  # algorithm implementation & CSV loader
+│   ├── WEIGHTS                  # tunable scoring weights
+│   ├── Area, RentalType, SortBy # enums
+│   ├── Listing                  # scraped-listing data shape
+│   ├── UserPreferences          # filter-UI output shape
+│   ├── passes_hard_filters()    # step 1
+│   ├── score_listing()          # step 2
+│   ├── _sort_scored()           # step 3
+│   ├── match_listings()         # main entry point
+│   └── load_listings_from_csv() # helper to load CSV into Listing objects
+├── test/
+│   ├── mock_listings.csv        # 35 mock listings covering all filters & edge cases
+│   ├── load_mock_data.py        # CSV loading utility
+│   ├── test_matching.py         # 11 unit tests for filters, scoring, and sorting
+│   └── demo.py                  # multi-persona matching demonstration
+├── frontend/                    # React / Vite frontend
+└── docs.md                      # system documentation
+```
+
+### Running Tests and Demos
+
+```bash
+# Run the unit test suite
+python3 test/test_matching.py
+
+# Run the multi-persona matching demo on mock data
+python3 test/demo.py
 ```

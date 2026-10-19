@@ -23,7 +23,7 @@ def process_listings(rows):
         for key, value in listing.items():
             if isinstance(value, str):
                 listing[key] = value.strip() or None
-        for key in ['amenities', 'utilities_included', 'raw_features', 'data_quality_flags']:
+        for key in ['amenities', 'utilities_included', 'raw_features', 'data_quality_flags', 'photo_urls']:
             values = listing.get(key) or []
             if not isinstance(values, list):
                 raise ValueError(f'{listing_id}: {key} must be a list')

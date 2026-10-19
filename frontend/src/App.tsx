@@ -26,6 +26,16 @@ function samplePhoto(listing: Listing, offset = 0) {
   return photos[(listings.findIndex((item) => item.id === listing.id) + offset) % photos.length];
 }
 
+function ListingPhoto({ listing, index = 0, className = "" }: { listing: Listing; index?: number; className?: string }) {
+  const [failed, setFailed] = useState(false);
+  const photo = listing.photos[index];
+  const sample = !photo || failed;
+  return <div className={`listing-photo ${className}`}>
+    <img src={sample ? samplePhoto(listing, index) : photo} alt={sample ? "Sample apartment interior" : `${listing.title} — photo ${index + 1}`} loading="lazy" onError={() => setFailed(true)} />
+    {sample && <small className="sample-photo-label">Sample photo</small>}
+  </div>;
+}
+
 function money(value: number | null) {
   return value === null ? "Contact management" : `$${value.toLocaleString()}`;
 }
@@ -347,7 +357,7 @@ function ListingCard({ listing, saved, onSave, onView }: { listing: Listing; sav
   return (
     <article className="listing-card">
       <div className="card-image">
-        <img src={samplePhoto(listing)} alt="Sample apartment interior" loading="lazy" />
+        <ListingPhoto listing={listing} key={listing.id} />
         <div className="card-badges"><a className="badge" href={listing.sourceUrl} target="_blank" rel="noreferrer" aria-label={`${listing.type} — view original listing (opens in new tab)`}>{listing.type}</a>{listing.availableNow && <span className="availability-tag" title={`Available at time of collection. ${listing.updated}`}>Available now</span>}</div>
         <SaveButton saved={saved} toggle={onSave} />
       </div>
@@ -591,15 +601,17 @@ function ListingMap({ listing }: { listing: Listing }) {
 
 function Details({ listing, saved, toggle, back }: { listing: Listing; saved: boolean; toggle: () => void; back: () => void }) {
   const detailAmenities = listing.amenities;
+  const [showPhotos, setShowPhotos] = useState(false);
+  useEffect(() => setShowPhotos(false), [listing.id]);
   return (
     <main className="detail-page">
       <button className="back-link" onClick={back}>← Back to listings</button>
-      <section className="gallery">
-        <img className="gallery-main" src={samplePhoto(listing)} alt="Sample living space" />
-        <img src={samplePhoto(listing, 2)} alt="Sample apartment interior" />
-        <img src={samplePhoto(listing, 5)} alt="Sample apartment room" />
-        <button><Icon name="image" /> View all photos</button>
+      <section className={`gallery ${listing.photos.length <= 1 ? "single-photo" : ""}`}>
+        <ListingPhoto key={`${listing.id}-0`} listing={listing} className="gallery-main" />
+        {listing.photos.slice(1, 3).map((photo, index) => <ListingPhoto key={photo} listing={listing} index={index + 1} />)}
+        {listing.photos.length > 1 && <button aria-expanded={showPhotos} aria-controls="listing-photos" onClick={() => setShowPhotos(!showPhotos)}><Icon name="image" /> {showPhotos ? "Hide photos" : `View all ${listing.photos.length} photos`}</button>}
       </section>
+      {showPhotos && <section id="listing-photos" className="all-photos" aria-label="Listing photos">{listing.photos.map((photo, index) => <a key={photo} href={photo} target="_blank" rel="noreferrer" aria-label={`Open photo ${index + 1} in a new tab`}><ListingPhoto listing={listing} index={index} /></a>)}</section>}
       <div className="detail-layout">
         <article className="detail-main">
           <div className="detail-heading"><div><a className="badge inline" href={listing.sourceUrl} target="_blank" rel="noreferrer" aria-label={`${listing.type} — view original listing (opens in new tab)`}>{listing.type}</a>{listing.availableNow && <span className="availability-tag" title={`Available at time of collection. ${listing.updated}`}>Available now</span>}<span className="updated">{listing.updated}</span><h1>{listing.title}</h1><p><Icon name="pin" size={18} />{listing.address}, {listing.city}, NY</p></div><SaveButton saved={saved} toggle={toggle} label /></div>
@@ -614,6 +626,12 @@ function Details({ listing, saved, toggle, back }: { listing: Listing; saved: bo
           <h2>Interested in this home?</h2>
           <p>Continue to the original listing to confirm availability, ask questions, or apply.</p>
           <dl><div><dt>Lease dates</dt><dd>{listing.start} – {listing.end}</dd></div><div><dt>Total monthly rent</dt><dd>{money(listing.totalRent)}</dd></div><div><dt>Furnished</dt><dd>{yesNo(listing.furnished)}</dd></div><div><dt>Pets allowed</dt><dd>{yesNo(listing.pets)}</dd></div><div><dt>Parking</dt><dd>{yesNo(listing.parking)}</dd></div><div><dt>Laundry</dt><dd>{listing.laundry ?? "Contact management"}</dd></div><div><dt>Original source</dt><dd>{listing.source}</dd></div></dl>
+          <div className="management-contact">
+            {listing.listedBy && <p><strong>{listing.listedBy}</strong></p>}
+            {listing.contactPhone && <a href={`tel:${listing.contactPhone.replace(/[^+0-9]/g, "")}`}>{listing.contactPhone}</a>}
+            {listing.contactEmail && <a href={`mailto:${listing.contactEmail}`}>{listing.contactEmail}</a>}
+            <a href={listing.contactUrl} target="_blank" rel="noreferrer">Contact management ↗</a>
+          </div>
           <p>Per-person rent uses the listed occupancy, not your group size.</p>
           {listing.priceGuessed && <p>Rent was assumed to be for the whole unit. Confirm pricing with the source.</p>}
           <a className="btn btn-primary" href={listing.sourceUrl} target="_blank" rel="noreferrer">View original listing <Icon name="arrow" /></a>

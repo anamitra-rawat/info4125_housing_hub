@@ -22,9 +22,10 @@ class TestPreprocessing(unittest.TestCase):
             if row['id'] not in self.processed:
                 continue
             cleaned = self.processed[row['id']]
-            for key in ['price_per_person', 'furnished', 'pets_allowed', 'laundry', 'parking', 'lease_end', 'sqft']:
+            for key in ['price_per_person', 'furnished', 'pets_allowed', 'laundry', 'parking', 'lease_end', 'sqft', 'listed_by', 'contact_phone', 'contact_email', 'contact_url', 'photo_url']:
                 self.assertEqual(cleaned[key], row[key])
             self.assertIsInstance(cleaned['amenities'], list)
+            self.assertEqual(cleaned['photo_urls'], list(dict.fromkeys(row['photo_urls'])))
             self.assertEqual(cleaned['price_basis_guessed'], 'price_basis_guessed' in row['data_quality_flags'])
             if row['space_type'] == 'room':
                 self.assertEqual(cleaned['group_capacity'], 1)

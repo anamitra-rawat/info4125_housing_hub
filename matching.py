@@ -153,12 +153,12 @@ def _matches_bath_count(listing_val: float, user_choices: List[float], plus_thre
     return False
 
 
-def _month_passes(listing_month: int, user_months: List[int]) -> bool:
+def _month_passes(listing_month: int, user_months: List[int], standard_months=(8, 1, 5)) -> bool:
     """0 in user_months means 'Other' was selected — any month not in the standard
     list is acceptable. If 0 is selected alongside specific months, both sets pass."""
     if listing_month in user_months:
         return True
-    if 0 in user_months:
+    if 0 in user_months and listing_month not in standard_months:
         return True
     return False
 
@@ -202,7 +202,7 @@ def passes_hard_filters(listing: Listing, prefs: UserPreferences) -> bool:
     if prefs.lease_end_months:
         if listing.lease_end is None:
             return False
-        if not _month_passes(listing.lease_end.month, prefs.lease_end_months):
+        if not _month_passes(listing.lease_end.month, prefs.lease_end_months, (12, 5, 8)):
             return False
 
     # Area

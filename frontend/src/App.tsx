@@ -1,33 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CircleMarker, MapContainer, Popup, TileLayer } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 
 type Page = "home" | "listings" | "details" | "saved" | "about";
 type Sort = "recent" | "low" | "high";
 
-type Listing = {
-  id: number;
-  title: string;
-  address: string;
-  area: string;
-  price: number;
-  totalRent: number;
-  beds: number;
-  baths: number;
-  type: "Lease" | "Sublet";
-  start: string;
-  end: string;
-  length: number;
-  furnished: boolean;
-  amenities: string[];
-  utilities: string[];
-  image: string;
-  source: string;
-  updated: string;
-  description: string;
-  lat: number;
-  lng: number;
-};
+import { listings, type Listing } from "./listings";
 
 const photos = [
   "https://images.unsplash.com/photo-1631510390389-c1e4fb20ff31?auto=format&fit=crop&w=1000&q=82",
@@ -44,84 +22,20 @@ const photos = [
   "https://images.unsplash.com/photo-1631510390389-c1e4fb20ff31?auto=format&fit=crop&w=1000&q=82",
 ];
 
-const rawListings = [
-  ["Sunlit Collegetown Apartment", "312 College Avenue", "Collegetown", 1250, 3750, 3, 2, "Lease", true],
-  ["Modern Studio Near the Commons", "118 East State Street", "Downtown", 1480, 1480, 1, 1, "Lease", true],
-  ["North Campus Garden Flat", "24 Thurston Avenue", "North Campus", 980, 2940, 3, 1, "Sublet", false],
-  ["Quiet West Campus Townhome", "405 Stewart Avenue", "West Campus", 1150, 4600, 4, 2, "Lease", false],
-  ["South Hill Two Bedroom", "212 Hudson Street", "South Campus", 1050, 2100, 2, 1, "Lease", true],
-  ["The Cascadilla Loft", "16 Cascadilla Street", "Downtown", 1725, 3450, 2, 2, "Sublet", true],
-  ["Maplewood Corner Apartment", "88 Maple Avenue", "South Campus", 895, 3580, 4, 2, "Lease", false],
-  ["College Avenue Brownstone", "414 College Avenue", "Collegetown", 1390, 4170, 3, 2, "Lease", true],
-  ["Fall Creek Sunny One Bedroom", "509 North Aurora Street", "Downtown", 1125, 1125, 1, 1, "Lease", false],
-  ["Thurston House Share", "210 Thurston Avenue", "North Campus", 925, 4625, 5, 2, "Sublet", true],
-  ["West End Carriage House", "302 West Seneca Street", "Downtown", 1320, 2640, 2, 1, "Lease", false],
-  ["Campus View Apartment", "109 Dryden Road", "Collegetown", 1580, 3160, 2, 2, "Lease", true],
-  ["Stewart Avenue Summer Sublet", "705 Stewart Avenue", "West Campus", 775, 2325, 3, 1, "Sublet", true],
-  ["Belle Sherman Retreat", "930 Mitchell Street", "South Campus", 1025, 4100, 4, 2, "Lease", false],
-  ["Commons Micro Studio", "137 East State Street", "Downtown", 950, 950, 1, 1, "Sublet", true],
-] as const;
+function samplePhoto(listing: Listing, offset = 0) {
+  return photos[(listings.findIndex((item) => item.id === listing.id) + offset) % photos.length];
+}
 
-const listingSources = ["College Pads", "IthacaRents.com", "Craigslist Ithaca", "Apartments.com", "Modern Living Rentals", "CSP Management"];
-const listingCoordinates = [
-  [42.4407, -76.4859],
-  [42.4391, -76.4971],
-  [42.4532, -76.4807],
-  [42.4467, -76.4898],
-  [42.4353, -76.4948],
-  [42.4398, -76.5003],
-  [42.4337, -76.4738],
-  [42.4419, -76.4861],
-  [42.4448, -76.4953],
-  [42.4537, -76.4815],
-  [42.4405, -76.5032],
-  [42.4422, -76.4851],
-  [42.4486, -76.4894],
-  [42.4328, -76.4765],
-  [42.4392, -76.4962],
-] as const;
+function money(value: number | null) {
+  return value === null ? "Contact management" : `$${value.toLocaleString()}`;
+}
 
-const listings: Listing[] = rawListings.map((l, index) => ({
-  id: index + 1,
-  title: l[0],
-  address: l[1],
-  area: l[2],
-  price: l[3],
-  totalRent: l[4],
-  beds: l[5],
-  baths: l[6],
-  type: l[7] as "Lease" | "Sublet",
-  start: index % 4 === 2 ? "Jun 2026" : "Aug 2026",
-  end: index % 4 === 2 ? "Aug 2026" : "May 2027",
-  length: index % 4 === 2 ? 3 : index % 3 === 0 ? 9 : 12,
-  furnished: l[8],
-  amenities: [
-    ...(l[8] ? ["Furnished"] : []),
-    ...(index % 2 === 0 ? ["In-unit W/D"] : ["On-site Laundry"]),
-    ...(index % 3 !== 2 ? ["Heating"] : []),
-    ...(index % 4 !== 1 ? ["A/C"] : []),
-    ...(index % 3 !== 1 ? ["Near Bus Stop"] : []),
-    ...(index % 4 === 0 ? ["Parking"] : []),
-    ...(index % 5 === 2 ? ["Gym"] : []),
-    ...(index % 5 === 0 ? ["Pet-Friendly"] : []),
-    ...(index % 3 === 0 ? ["Dishwasher"] : []),
-  ],
-  utilities: [
-    ...(index % 2 === 0 ? ["Water Included"] : []),
-    ...(index % 3 === 0 ? ["Electricity Included"] : []),
-    ...(index % 2 === 1 ? ["Wi-Fi Included"] : []),
-  ],
-  image: photos[index % photos.length],
-  source: listingSources[index % listingSources.length],
-  updated: index < 5 ? "Updated 2 days ago" : `Updated ${index + 1} days ago`,
-  description:
-    "Review the listing details, lease dates, amenities, utilities, and original source before contacting the publisher.",
-  lat: listingCoordinates[index][0],
-  lng: listingCoordinates[index][1],
-}));
+function yesNo(value: boolean | null) {
+  return value === null ? "Contact management" : value ? "Yes" : "No";
+}
 
 const areas = ["North Campus", "South Campus", "West Campus", "Collegetown", "Downtown"];
-const amenityOptions = ["In-unit W/D", "A/C", "Heating", "Parking", "Furnished", "Gym"];
+const amenityOptions = ["Laundry", "A/C", "Heating", "Parking", "Furnished", "Gym"];
 const utilityOptions = ["Water", "Electricity", "Wi-Fi"];
 const logoPath = "/logo/Ithaca Rental Finder Logo 1.png";
 const headerLogoPath = "/logo/logo for header.png";
@@ -433,21 +347,22 @@ function ListingCard({ listing, saved, onSave, onView }: { listing: Listing; sav
   return (
     <article className="listing-card">
       <div className="card-image">
-        <img src={listing.image} alt={`Interior of ${listing.title}`} loading="lazy" />
-        <span className="badge">{listing.type}</span>
+        <img src={samplePhoto(listing)} alt="Sample apartment interior" loading="lazy" />
+        <div className="card-badges"><a className="badge" href={listing.sourceUrl} target="_blank" rel="noreferrer" aria-label={`${listing.type} — view original listing (opens in new tab)`}>{listing.type}</a>{listing.availableNow && <span className="availability-tag" title={`Available at time of collection. ${listing.updated}`}>Available now</span>}</div>
         <SaveButton saved={saved} toggle={onSave} />
       </div>
       <div className="card-body">
         <div className="card-heading">
           <h3>{listing.title}</h3>
-          <p><strong>${listing.price.toLocaleString()}</strong> / person / month</p>
+          <p><strong>{money(listing.price)}</strong> / person / month</p>
         </div>
+        {listing.priceGuessed && <small>Per-person price estimated from assumed unit rent</small>}
         <p className="location"><Icon name="pin" size={17} />{listing.address}</p>
         <div className="facts">
-          <span><Icon name="bed" />{listing.beds} Beds</span>
-          <span><Icon name="bath" />{listing.baths} Bath{listing.baths !== 1 ? "s" : ""}</span>
+          <span><Icon name="bed" />{listing.beds === 0 ? "Studio" : listing.beds === null ? "Bedrooms: Contact management" : `${listing.beds} Beds`}</span>
+          <span><Icon name="bath" />{listing.baths === null ? "Bathrooms: Contact management" : `${listing.baths} Bath${listing.baths !== 1 ? "s" : ""}`}</span>
         </div>
-        <p className="dates"><Icon name="calendar" size={18} />{listing.start} – {listing.end} ({listing.length} mo.)</p>
+        <p className="dates"><Icon name="calendar" size={18} />{listing.start} – {listing.end} {listing.length === null ? "" : `(${listing.length} mo.)`}</p>
         <div
           className={`amenity-tooltip-wrap ${amenitiesVisible ? "show" : ""}`}
           ref={amenitiesRef}
@@ -480,7 +395,7 @@ function ListingCard({ listing, saved, onSave, onView }: { listing: Listing; sav
   );
 }
 
-function Home({ navigate, view, saved, toggle }: { navigate: (p: Page) => void; view: (l: Listing) => void; saved: Set<number>; toggle: (id: number) => void }) {
+function Home({ navigate, view, saved, toggle }: { navigate: (p: Page) => void; view: (l: Listing) => void; saved: Set<string>; toggle: (id: string) => void }) {
   const [location, setLocation] = useState("");
   const [moveIn, setMoveIn] = useState("");
   const [moveOut, setMoveOut] = useState("");
@@ -547,40 +462,13 @@ const emptyFilters: FilterState = {
   utilities: [],
 };
 
-function bucketBedroom(count: number) {
-  return count >= 4 ? "4+" : String(count);
-}
-
-function bucketBathroom(count: number) {
-  return count >= 3 ? "3+" : String(count);
-}
-
-function bucketLeaseLength(months: number) {
-  if (months <= 6) return "≤6";
-  if (months === 9) return "9";
-  if (months === 12) return "12";
-  return "12+";
-}
-
-function monthLabel(value: string) {
-  return value.split(" ")[0];
-}
-
-function bucketMonth(value: string, standardMonths: string[]) {
-  const month = monthLabel(value);
-  return standardMonths.includes(month) ? month : "Other";
-}
-
-function hasUtility(listing: Listing, option: string) {
-  return listing.utilities.some((utility) => utility.toLowerCase().includes(option.toLowerCase()));
-}
-
 function CheckboxGroup({ title, options, selected, toggle }: { title: string; options: string[]; selected: string[]; toggle: (v: string) => void }) {
   return <fieldset><legend>{title}</legend>{options.map((o) => <label className="check-row" key={o}><input type="checkbox" checked={selected.includes(o)} onChange={() => toggle(o)} /><span className="box"><Icon name="check" size={14} /></span>{o}</label>)}</fieldset>;
 }
 
-function ListingsPage({ saved, toggle, view }: { saved: Set<number>; toggle: (id: number) => void; view: (l: Listing) => void }) {
+function ListingsPage({ saved, toggle, view }: { saved: Set<string>; toggle: (id: string) => void; view: (l: Listing) => void }) {
   const [filters, setFilters] = useState<FilterState>(emptyFilters);
+  const [groupSize, setGroupSize] = useState("");
   const [sort, setSort] = useState<Sort>("recent");
   const [page, setPage] = useState(1);
   const [mobileFilters, setMobileFilters] = useState(false);
@@ -589,27 +477,53 @@ function ListingsPage({ saved, toggle, view }: { saved: Set<number>; toggle: (id
     setPage(1);
   };
   const active = Object.values(filters).flat();
-  const results = useMemo(() => {
-    const filtered = listings.filter((l) => {
-      const priceOk = !filters.prices.length || filters.prices.some((p) => p === "Under $1,000" ? l.price < 1000 : p === "$1,000–$1,999" ? l.price >= 1000 && l.price < 2000 : l.price >= 2000);
-      const bedroomOk = !filters.bedrooms.length || filters.bedrooms.includes(bucketBedroom(l.beds));
-      const bathroomOk = !filters.bathrooms.length || filters.bathrooms.includes(bucketBathroom(l.baths));
-      const startOk = !filters.leaseStarts.length || filters.leaseStarts.includes(bucketMonth(l.start, ["Aug", "Jan", "May"]));
-      const endOk = !filters.leaseEnds.length || filters.leaseEnds.includes(bucketMonth(l.end, ["Dec", "May", "Aug"]));
-      return priceOk && bedroomOk && bathroomOk && startOk && endOk && (!filters.areas.length || filters.areas.includes(l.area)) && (!filters.types.length || filters.types.includes(l.type));
-    });
-    const preferenceScore = (listing: Listing) =>
-      filters.leaseLengths.reduce((score, value) => score + Number(bucketLeaseLength(listing.length) === value), 0) +
-      filters.amenities.reduce((score, value) => score + Number(listing.amenities.includes(value)), 0) +
-      filters.utilities.reduce((score, value) => score + Number(hasUtility(listing, value)), 0);
-    return [...filtered].sort((a, b) => {
-      const scoreDifference = preferenceScore(b) - preferenceScore(a);
-      if (scoreDifference !== 0) return scoreDifference;
-      if (sort === "low") return a.price - b.price;
-      if (sort === "high") return b.price - a.price;
-      return a.id - b.id;
-    });
-  }, [filters, sort]);
+  const [results, setResults] = useState<Listing[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    const controller = new AbortController();
+    const prices: Record<string, string> = { "Under $1,000": "<1000", "$1,000–$2,000": "1000-2000", "Over $2,000": "2000+" };
+    const months: Record<string, number> = { Aug: 8, Jan: 1, May: 5, Other: 0 };
+    setLoading(true);
+    setError("");
+    setResults([]);
+    fetch("/api/matches", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: controller.signal,
+      body: JSON.stringify({
+        price_buckets: filters.prices.map((value) => prices[value]),
+        bedrooms: filters.bedrooms.map((value) => value === "Studio" ? 0 : parseInt(value)),
+        bathrooms: filters.bathrooms.map((value) => parseInt(value)),
+        lease_start_months: filters.leaseStarts.map((value) => months[value]),
+        rental_types: filters.types.map((value) => value === "Lease" ? "Leased" : "Sublet"),
+        group_size: groupSize ? Number(groupSize) : null,
+        sort_by: sort === "low" ? "price_low" : sort === "high" ? "price_high" : "recent",
+        want_washer_dryer: filters.amenities.includes("Laundry"),
+        want_ac: filters.amenities.includes("A/C"),
+        want_heating: filters.amenities.includes("Heating"),
+        want_parking: filters.amenities.includes("Parking"),
+        want_furnished: filters.amenities.includes("Furnished"),
+        want_gym: filters.amenities.includes("Gym"),
+        want_water_covered: filters.utilities.includes("Water"),
+        want_electricity_covered: filters.utilities.includes("Electricity"),
+        want_wifi_covered: filters.utilities.includes("Wi-Fi"),
+      }),
+    })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("Could not load matches. Please try again shortly.");
+        const data: { matches: { id: string; score: number }[] } = await response.json();
+        const byId = new Map(listings.map((listing) => [listing.id, listing]));
+        const matched = data.matches.map((match) => byId.get(match.id));
+        if (matched.some((listing) => !listing)) throw new Error("Listing data changed. Please refresh the page.");
+        if (!controller.signal.aborted) setResults(matched as Listing[]);
+      })
+      .catch((error: Error) => {
+        if (!controller.signal.aborted) setError(error.message);
+      })
+      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    return () => controller.abort();
+  }, [filters, sort, groupSize]);
   const pageItems = results.slice((page - 1) * 12, page * 12);
   const pages = Math.ceil(results.length / 12);
   return (
@@ -621,27 +535,26 @@ function ListingsPage({ saved, toggle, view }: { saved: Set<number>; toggle: (id
       <div className="mobile-filter-row"><Button variant="secondary" onClick={() => setMobileFilters(!mobileFilters)}>Filters {active.length > 0 && `(${active.length})`}</Button><span>{results.length} listings</span></div>
       <div className="results-layout">
         <aside className={mobileFilters ? "filters mobile-open" : "filters"}>
-          <div className="filter-title"><div><h2>Filters</h2><small>Hard filters remove listings</small></div>{active.length > 0 && <button onClick={() => { setFilters(emptyFilters); setPage(1); }}>Clear all</button>}</div>
+          <div className="filter-title"><div><h2>Filters</h2><small>Hard filters remove listings</small></div>{(active.length > 0 || groupSize) && <button onClick={() => { setFilters(emptyFilters); setGroupSize(""); setPage(1); }}>Clear all</button>}</div>
           <div className="filter-section-label"><span>Hard filters</span><small>Must match</small></div>
-          <CheckboxGroup title="Price per person" options={["Under $1,000", "$1,000–$1,999", "$2,000+"]} selected={filters.prices} toggle={(v) => update("prices", v)} />
-          <CheckboxGroup title="Bedrooms" options={["1", "2", "3", "4+"]} selected={filters.bedrooms} toggle={(v) => update("bedrooms", v)} />
+          <label className="group-filter">Group size<select value={groupSize} onChange={(e) => { setGroupSize(e.target.value); setPage(1); }}><option value="">Any group size</option>{Array.from({ length: 19 }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n} {n === 1 ? "person" : "people"}</option>)}</select></label>
+          <p className="filter-note">Capacity assumes one person per bedroom; rooms and studios fit one. End dates and neighborhoods are not provided.</p>
+          <CheckboxGroup title="Price per person" options={["Under $1,000", "$1,000–$2,000", "Over $2,000"]} selected={filters.prices} toggle={(v) => update("prices", v)} />
+          <CheckboxGroup title="Bedrooms" options={["Studio", "1", "2", "3", "4+"]} selected={filters.bedrooms} toggle={(v) => update("bedrooms", v)} />
           <CheckboxGroup title="Bathrooms" options={["1", "2", "3+"]} selected={filters.bathrooms} toggle={(v) => update("bathrooms", v)} />
           <CheckboxGroup title="Lease starts" options={["Aug", "Jan", "May", "Other"]} selected={filters.leaseStarts} toggle={(v) => update("leaseStarts", v)} />
-          <CheckboxGroup title="Lease ends" options={["Dec", "May", "Aug", "Other"]} selected={filters.leaseEnds} toggle={(v) => update("leaseEnds", v)} />
-          <CheckboxGroup title="Preferred area" options={areas} selected={filters.areas} toggle={(v) => update("areas", v)} />
           <CheckboxGroup title="Rental type" options={["Lease", "Sublet"]} selected={filters.types} toggle={(v) => update("types", v)} />
           <div className="filter-section-label preference-label"><span>Preferences</span><small>Rank higher when matched</small></div>
-          <CheckboxGroup title="Lease length" options={["≤6", "9", "12", "12+"]} selected={filters.leaseLengths} toggle={(v) => update("leaseLengths", v)} />
           <CheckboxGroup title="Amenities" options={amenityOptions} selected={filters.amenities} toggle={(v) => update("amenities", v)} />
           <CheckboxGroup title="Covered utilities" options={utilityOptions} selected={filters.utilities} toggle={(v) => update("utilities", v)} />
           <Button className="apply-mobile" onClick={() => setMobileFilters(false)}>Show {results.length} listings</Button>
         </aside>
         <section className="results-content">
           <div className="results-meta">
-            <p><strong>{results.length} listings</strong> match your search</p>
+            <p role="status">{loading ? "Finding matches…" : error ? "Matches unavailable" : <><strong>{results.length} listings</strong> match your search</>}</p>
             {active.length > 0 && <div className="active-chips">{active.map((a) => <button key={a} onClick={() => { const key = (Object.keys(filters) as (keyof FilterState)[]).find((k) => filters[k].includes(a)); if (key) update(key, a); }}>{a} <span>×</span></button>)}</div>}
           </div>
-          {pageItems.length ? <div className="results-grid">{pageItems.map((l) => <ListingCard key={l.id} listing={l} saved={saved.has(l.id)} onSave={() => toggle(l.id)} onView={() => view(l)} />)}</div> : <EmptyState title="No listings match your search" text="Some of your requirements may be too restrictive. Try removing one or two filters to see more homes." action="Clear all filters" onAction={() => setFilters(emptyFilters)} />}
+          {loading ? <p>Loading listings…</p> : error ? <p role="alert">{error}</p> : pageItems.length ? <div className="results-grid">{pageItems.map((l) => <ListingCard key={l.id} listing={l} saved={saved.has(l.id)} onSave={() => toggle(l.id)} onView={() => view(l)} />)}</div> : <EmptyState title="No listings match your search" text="Some of your requirements may be too restrictive. Try removing one or two filters to see more homes." action="Clear all filters" onAction={() => { setFilters(emptyFilters); setGroupSize(""); setPage(1); }} />}
           {pages > 1 && <nav className="pagination" aria-label="Pagination"><button disabled={page === 1} onClick={() => setPage(page - 1)}>Previous</button>{Array.from({ length: pages }, (_, i) => i + 1).map((p) => <button className={p === page ? "current" : ""} onClick={() => setPage(p)} key={p}>{p}</button>)}<button disabled={page === pages} onClick={() => setPage(page + 1)}>Next</button><span>Showing {(page - 1) * 12 + 1}–{Math.min(page * 12, results.length)} of {results.length}</span></nav>}
         </section>
       </div>
@@ -654,10 +567,11 @@ function EmptyState({ title, text, action, onAction }: { title: string; text: st
 }
 
 function ListingMap({ listing }: { listing: Listing }) {
+  if (listing.lat === null || listing.lng === null) return <p>{listing.address}, {listing.city}, NY — map unavailable</p>;
   const center: [number, number] = [listing.lat, listing.lng];
   return (
     <div className="map-card">
-      <MapContainer center={center} zoom={15} scrollWheelZoom={false} className="leaflet-map" zoomControl={false}>
+      <MapContainer key={listing.id} center={center} zoom={15} scrollWheelZoom={false} className="leaflet-map" zoomControl={false}>
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -666,41 +580,43 @@ function ListingMap({ listing }: { listing: Listing }) {
           <Popup>
             <strong>{listing.title}</strong><br />
             {listing.address}<br />
-            {listing.area}
+            {listing.city}, NY
           </Popup>
         </CircleMarker>
       </MapContainer>
-      <span className="map-label"><Icon name="pin" />{listing.area}</span>
+      <span className="map-label"><Icon name="pin" />{listing.address}</span>
     </div>
   );
 }
 
 function Details({ listing, saved, toggle, back }: { listing: Listing; saved: boolean; toggle: () => void; back: () => void }) {
-  const detailAmenities = [...new Set([...listing.amenities, "Heating", "Bike Storage"])];
+  const detailAmenities = listing.amenities;
   return (
     <main className="detail-page">
       <button className="back-link" onClick={back}>← Back to listings</button>
       <section className="gallery">
-        <img className="gallery-main" src={listing.image} alt={`${listing.title} living space`} />
-        <img src={photos[(listing.id + 2) % photos.length]} alt="Additional apartment interior" />
-        <img src={photos[(listing.id + 5) % photos.length]} alt="Additional apartment room" />
+        <img className="gallery-main" src={samplePhoto(listing)} alt="Sample living space" />
+        <img src={samplePhoto(listing, 2)} alt="Sample apartment interior" />
+        <img src={samplePhoto(listing, 5)} alt="Sample apartment room" />
         <button><Icon name="image" /> View all photos</button>
       </section>
       <div className="detail-layout">
         <article className="detail-main">
-          <div className="detail-heading"><div><span className="badge inline">{listing.type}</span><span className="updated">{listing.updated}</span><h1>{listing.title}</h1><p><Icon name="pin" size={18} />{listing.address}, Ithaca, NY</p></div><SaveButton saved={saved} toggle={toggle} label /></div>
-          <div className="detail-facts"><div><strong>${listing.price.toLocaleString()}</strong><span>per person / month</span></div><div><strong>{listing.beds}</strong><span>bedrooms</span></div><div><strong>{listing.baths}</strong><span>bathrooms</span></div><div><strong>{listing.length} mo.</strong><span>lease length</span></div></div>
+          <div className="detail-heading"><div><a className="badge inline" href={listing.sourceUrl} target="_blank" rel="noreferrer" aria-label={`${listing.type} — view original listing (opens in new tab)`}>{listing.type}</a>{listing.availableNow && <span className="availability-tag" title={`Available at time of collection. ${listing.updated}`}>Available now</span>}<span className="updated">{listing.updated}</span><h1>{listing.title}</h1><p><Icon name="pin" size={18} />{listing.address}, {listing.city}, NY</p></div><SaveButton saved={saved} toggle={toggle} label /></div>
+          <div className="detail-facts"><div><strong>{money(listing.price)}</strong><span>per person / month</span></div><div><strong>{listing.beds === 0 ? "Studio" : listing.beds ?? "Contact management"}</strong><span>bedrooms</span></div><div><strong>{listing.baths ?? "Contact management"}</strong><span>bathrooms</span></div><div><strong>{listing.length === null ? "Contact management" : `${listing.length} mo.`}</strong><span>lease length</span></div></div>
           <section className="detail-section"><h2>About this home</h2><p>{listing.description}</p></section>
-          <section className="detail-section"><h2>Amenities</h2><div className="amenity-list">{detailAmenities.map((a) => <span key={a}><Icon name={amenityIcon(a)} />{a}</span>)}</div></section>
-          <section className="detail-section"><h2>Utilities covered</h2><div className="amenity-list">{listing.utilities.map((a) => <span key={a}><Icon name={amenityIcon(a)} />{a}</span>)}</div></section>
+          <section className="detail-section"><h2>Amenities</h2><div className="amenity-list">{!detailAmenities.length && <span>Contact management</span>}{detailAmenities.map((a) => <span key={a}><Icon name={amenityIcon(a)} />{a}</span>)}</div></section>
+          <section className="detail-section"><h2>Utilities covered</h2><div className="amenity-list">{!listing.utilities.length && <span>Contact management</span>}{listing.utilities.map((a) => <span key={a}><Icon name={amenityIcon(a)} />{a}</span>)}</div></section>
           <section className="detail-section"><h2>Location</h2><ListingMap listing={listing} /></section>
         </article>
         <aside className="source-card">
           <span className="eyebrow">Listing details</span>
           <h2>Interested in this home?</h2>
           <p>Continue to the original listing to confirm availability, ask questions, or apply.</p>
-          <dl><div><dt>Lease dates</dt><dd>{listing.start} – {listing.end}</dd></div><div><dt>Total monthly rent</dt><dd>${listing.totalRent.toLocaleString()}</dd></div><div><dt>Furnished</dt><dd>{listing.furnished ? "Yes" : "Not specified"}</dd></div><div><dt>Original source</dt><dd>{listing.source}</dd></div></dl>
-          <a className="btn btn-primary" href="https://www.cornelloffcampus.com/" target="_blank" rel="noreferrer">View original listing <Icon name="arrow" /></a>
+          <dl><div><dt>Lease dates</dt><dd>{listing.start} – {listing.end}</dd></div><div><dt>Total monthly rent</dt><dd>{money(listing.totalRent)}</dd></div><div><dt>Furnished</dt><dd>{yesNo(listing.furnished)}</dd></div><div><dt>Pets allowed</dt><dd>{yesNo(listing.pets)}</dd></div><div><dt>Parking</dt><dd>{yesNo(listing.parking)}</dd></div><div><dt>Laundry</dt><dd>{listing.laundry ?? "Contact management"}</dd></div><div><dt>Original source</dt><dd>{listing.source}</dd></div></dl>
+          <p>Per-person rent uses the listed occupancy, not your group size.</p>
+          {listing.priceGuessed && <p>Rent was assumed to be for the whole unit. Confirm pricing with the source.</p>}
+          <a className="btn btn-primary" href={listing.sourceUrl} target="_blank" rel="noreferrer">View original listing <Icon name="arrow" /></a>
           <small>Opens in a new tab. Always verify listing details directly with the source.</small>
         </aside>
       </div>
@@ -708,7 +624,7 @@ function Details({ listing, saved, toggle, back }: { listing: Listing; saved: bo
   );
 }
 
-function SavedPage({ savedListings, toggle, view, browse }: { savedListings: Listing[]; toggle: (id: number) => void; view: (l: Listing) => void; browse: () => void }) {
+function SavedPage({ savedListings, toggle, view, browse }: { savedListings: Listing[]; toggle: (id: string) => void; view: (l: Listing) => void; browse: () => void }) {
   return <main className="standard-page"><div className="page-heading"><span className="eyebrow">Saved</span><h1>Saved listings</h1><p>Listings saved during this session.</p></div>{savedListings.length ? <><div className="saved-summary"><p><strong>{savedListings.length} home{savedListings.length !== 1 ? "s" : ""}</strong> saved this session</p><Button variant="secondary" onClick={browse}>Keep browsing</Button></div><div className="results-grid saved-grid">{savedListings.map((l) => <ListingCard key={l.id} listing={l} saved onSave={() => toggle(l.id)} onView={() => view(l)} />)}</div></> : <EmptyState title="No saved listings" text="Use the heart button on a listing to save it here." action="Browse listings" onAction={browse} />}</main>;
 }
 
@@ -741,7 +657,7 @@ function readRoute() {
   const hash = window.location.hash.replace(/^#\/?/, "");
   const [route, detailId] = hash.split("/");
   const page = ["home", "listings", "details", "saved", "about"].includes(route) ? route as Page : "home";
-  const listing = page === "details" ? listings.find((item) => item.id === Number(detailId)) ?? listings[0] : listings[0];
+  const listing = page === "details" ? listings.find((item) => item.id === detailId) ?? listings[0] : listings[0];
   return { page, listing };
 }
 
@@ -753,7 +669,7 @@ export default function App() {
   const initialRoute = readRoute();
   const [page, setPage] = useState<Page>(initialRoute.page);
   const [selected, setSelected] = useState<Listing>(initialRoute.listing);
-  const [saved, setSaved] = useState<Set<number>>(new Set([2]));
+  const [saved, setSaved] = useState<Set<string>>(new Set());
   const [previousPage, setPreviousPage] = useState<Page>("listings");
   useEffect(() => {
     if (!window.location.hash) window.history.replaceState(null, "", routeFor(page, selected));
@@ -778,7 +694,7 @@ export default function App() {
     window.location.hash = routeFor("details", l);
     window.scrollTo(0, 0);
   };
-  const toggle = (id: number) => setSaved((current) => { const next = new Set(current); next.has(id) ? next.delete(id) : next.add(id); return next; });
+  const toggle = (id: string) => setSaved((current) => { const next = new Set(current); next.has(id) ? next.delete(id) : next.add(id); return next; });
   return (
     <div className="app">
       <Nav page={page} navigate={navigate} savedCount={saved.size} />

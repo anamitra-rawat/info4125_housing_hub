@@ -8,6 +8,7 @@ Pipeline:
 """
 
 import csv
+import json
 import os
 from dataclasses import dataclass, field
 from datetime import date, datetime
@@ -79,6 +80,8 @@ class Listing:
     water_covered: Optional[bool] = None
     electricity_covered: Optional[bool] = None
     wifi_covered: Optional[bool] = None
+    group_capacity: Optional[int] = None
+    price_basis_guessed: bool = False
 
     @property
     def lease_length_months(self) -> Optional[int]:
@@ -119,6 +122,7 @@ class UserPreferences:
     want_wifi_covered: bool = False
 
     sort_by: SortBy = SortBy.RECENT
+    group_size: Optional[int] = None
 
 
 # --------------------------------------------------------------------------
@@ -149,18 +153,23 @@ def _matches_bath_count(listing_val: float, user_choices: List[float], plus_thre
     return False
 
 
-def _month_passes(listing_month: int, user_months: List[int]) -> bool:
+def _month_passes(listing_month: int, user_months: List[int], standard_months=(8, 1, 5)) -> bool:
     """0 in user_months means 'Other' was selected — any month not in the standard
     list is acceptable. If 0 is selected alongside specific months, both sets pass."""
     if listing_month in user_months:
         return True
-    if 0 in user_months:
+    if 0 in user_months and listing_month not in standard_months:
         return True
     return False
 
 
 def passes_hard_filters(listing: Listing, prefs: UserPreferences) -> bool:
     """True if the listing survives every active hard filter."""
+    if prefs.group_size is not None:
+        if prefs.group_size < 1:
+            raise ValueError("Group size must be at least 1")
+        if listing.group_capacity is None or listing.group_capacity < prefs.group_size:
+            return False
     # Price
     if prefs.price_buckets:
         if listing.price_per_person is None:
@@ -193,7 +202,7 @@ def passes_hard_filters(listing: Listing, prefs: UserPreferences) -> bool:
     if prefs.lease_end_months:
         if listing.lease_end is None:
             return False
-        if not _month_passes(listing.lease_end.month, prefs.lease_end_months):
+        if not _month_passes(listing.lease_end.month, prefs.lease_end_months, (12, 5, 8)):
             return False
 
     # Area
@@ -311,6 +320,42 @@ def _parse_date(val: Optional[str]) -> Optional[date]:
         except ValueError:
             continue
     raise ValueError(f"Could not parse date: {val}")
+
+
+def load_listings_from_json(json_path=None):
+    if json_path is None:
+        json_path = os.path.join(os.path.dirname(__file__), "data", "listings_processed.json")
+    with open(json_path, encoding="utf-8") as file:
+        rows = json.load(file)
+    listings = []
+    for listing_id, row in rows.items():
+        amenities = row["amenities"]
+        utilities = row["utilities_included"]
+        listing = Listing(
+            listing_id=listing_id,
+            source_url=row["source_url"],
+            scraped_at=datetime.fromisoformat(row["scraped_at"].replace("Z", "+00:00")).date(),
+            price_per_person=row.get("price_per_person"),
+            bedrooms=row.get("bedrooms"),
+            bathrooms=row.get("bathrooms"),
+            lease_start=_parse_date(row.get("lease_start")),
+            lease_end=_parse_date(row.get("lease_end")),
+            area=Area(row["area"]) if row.get("area") else None,
+            rental_type={"rental": RentalType.LEASED, "sublet": RentalType.SUBLET}.get(row.get("rental_type")),
+            has_washer_dryer=True if row.get("laundry") in ("in_unit", "on_site") else None,
+            has_ac=True if "air_conditioning" in amenities else None,
+            has_heating=True if "heat" in utilities else None,
+            has_parking=row.get("parking"),
+            is_furnished=row.get("furnished"),
+            has_gym=True if "gym" in amenities else None,
+            water_covered=True if "water" in utilities else None,
+            electricity_covered=True if "electric" in utilities else None,
+            wifi_covered=True if "internet" in utilities else None,
+            group_capacity=row.get("group_capacity"),
+            price_basis_guessed=row.get("price_basis_guessed", False),
+        )
+        listings.append(listing)
+    return listings
 
 
 def load_listings_from_csv(csv_path: Optional[str] = None) -> List[Listing]:

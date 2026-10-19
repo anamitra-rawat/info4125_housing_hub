@@ -109,12 +109,13 @@ class TestMatchingAlgorithmWithMockData(unittest.TestCase):
         for l, _ in results_spring:
             self.assertEqual(l.lease_start.month, 1)
 
-        # "Other" wildcard month (0 in list)
+        # "Other" excludes the standard start months
         prefs_other = UserPreferences(lease_start_months=[0])
         results_other = match_listings(self.listings, prefs_other)
-        # Should include listings with start months like June (6) or May (5)
+        # June is outside August, January, and May.
         start_months = {l.lease_start.month for l, _ in results_other if l.lease_start}
-        self.assertTrue(len(start_months) > 1)
+        self.assertTrue(start_months)
+        self.assertTrue(start_months.isdisjoint({8, 1, 5}))
 
     def test_area_filter(self):
         """Hard filter: areas filter (Collegetown, North Campus, etc.)."""

@@ -315,3 +315,67 @@ python3 test/test_matching.py
 # Run the multi-persona matching demo on mock data
 python3 test/demo.py
 ```
+## Real data preprocessing
+
+Run from the project folder:
+
+```bash
+python3 preprocess.py
+python3 -m unittest discover -s test -v
+```
+
+`preprocess.py` reads `data/listings_2026-10-19.json` and writes
+`data/listings_processed.json`. 
+
+The output is an object keyed by the original string `id`. There are 307
+residential listings. Duplicate IDs
+raise an error.
+
+`group_capacity` assumes one person per bedroom, with capacity one for a
+studio or a single-room listing. 
+The `group_size` filter requires capacity at least that size.
+
+```python
+from matching import load_listings_from_json, match_listings, UserPreferences, SortBy
+
+listings = load_listings_from_json()
+results = match_listings(
+    listings,
+    UserPreferences(group_size=4, sort_by=SortBy.PRICE_LOW),
+)
+for listing, score in results:
+    print(listing.listing_id, listing.price_per_person, score)
+```
+## Run locally
+
+Clone and install once:
+
+```bash
+git clone --branch data_processing https://github.com/anamitra-rawat/info4125_housing_hub.git
+cd info4125_housing_hub
+npm ci --prefix frontend
+```
+
+From the project folder, start the Python API in terminal 1:
+
+```bash
+python3 server.py
+```
+
+Open terminal 2 in the same project folder and start the frontend:
+
+```bash
+npm run dev --prefix frontend -- --host 127.0.0.1
+```
+
+Open http://127.0.0.1:5173/. Keep both terminals running. Press Ctrl+C in each
+to stop. No extra Python packages are required.
+
+Only after changing the source data, regenerate it with `python3 preprocess.py`.
+
+Optional checks:
+
+```bash
+python3 -m unittest discover -s test -v
+npm run build --prefix frontend
+```

@@ -315,3 +315,34 @@ python3 test/test_matching.py
 # Run the multi-persona matching demo on mock data
 python3 test/demo.py
 ```
+## Real data preprocessing
+
+Run from the project folder:
+
+```bash
+python3 preprocess.py
+python3 -m unittest discover -s test -v
+```
+
+`preprocess.py` reads `data/listings_2026-10-19.json` and writes
+`data/listings_processed.json`. 
+
+The output is an object keyed by the original string `id`. There are 307
+residential listings. Duplicate IDs
+raise an error.
+
+`group_capacity` assumes one person per bedroom, with capacity one for a
+studio or a single-room listing. 
+The `group_size` filter requires capacity at least that size.
+
+```python
+from matching import load_listings_from_json, match_listings, UserPreferences, SortBy
+
+listings = load_listings_from_json()
+results = match_listings(
+    listings,
+    UserPreferences(group_size=4, sort_by=SortBy.PRICE_LOW),
+)
+for listing, score in results:
+    print(listing.listing_id, listing.price_per_person, score)
+```

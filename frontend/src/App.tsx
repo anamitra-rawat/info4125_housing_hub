@@ -7,25 +7,6 @@ type Sort = "recent" | "low" | "high";
 
 import { listings, type Listing } from "./listings";
 
-const photos = [
-  "https://images.unsplash.com/photo-1631510390389-c1e4fb20ff31?auto=format&fit=crop&w=1000&q=82",
-  "https://images.unsplash.com/photo-1665249934445-1de680641f50?auto=format&fit=crop&w=1000&q=82",
-  "https://images.unsplash.com/photo-1613575831056-0acd5da8f085?auto=format&fit=crop&w=1000&q=82",
-  "https://images.unsplash.com/photo-1738168279272-c08d6dd22002?auto=format&fit=crop&w=1000&q=82",
-  "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=82",
-  "https://images.unsplash.com/photo-1738168246881-40f35f8aba0a?auto=format&fit=crop&w=1000&q=82",
-  "https://images.unsplash.com/photo-1661796428215-04fc2830aae6?auto=format&fit=crop&w=1000&q=82",
-  "https://images.unsplash.com/photo-1693382464372-fad822e7b38c?auto=format&fit=crop&w=1000&q=82",
-  "https://images.unsplash.com/photo-1667584523543-d1d9cc828a15?auto=format&fit=crop&w=1000&q=82",
-  "https://images.unsplash.com/photo-1507149833265-60c372daea22?auto=format&fit=crop&w=1000&q=82",
-  "https://images.unsplash.com/photo-1663811397207-418a92396ad5?auto=format&fit=crop&w=1000&q=82",
-  "https://images.unsplash.com/photo-1631510390389-c1e4fb20ff31?auto=format&fit=crop&w=1000&q=82",
-];
-
-function samplePhoto(listing: Listing, offset = 0) {
-  return photos[(listings.findIndex((item) => item.id === listing.id) + offset) % photos.length];
-}
-
 function money(value: number | null) {
   return value === null ? "Contact management" : `$${value.toLocaleString()}`;
 }
@@ -71,8 +52,23 @@ function Icon({ name, size = 20 }: { name: string; size?: number }) {
     menu: <><path d="M4 7h16M4 12h16M4 17h16" /></>,
     close: <><path d="m6 6 12 12M18 6 6 18" /></>,
     check: <path d="m5 12 4 4L19 6" />,
+    "chevron-left": <path d="m15 18-6-6 6-6" />,
+    "chevron-right": <path d="m9 18 6-6-6-6" />,
   };
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
+}
+
+function ListingPhoto({ url, alt, className = "", lazy = false }: {
+  url?: string;
+  alt: string;
+  className?: string;
+  lazy?: boolean;
+}) {
+  const [failed, setFailed] = useState(false);
+  if (!url || failed) {
+    return <div className={`photo-unavailable ${className}`}><Icon name="image" /> Photo unavailable</div>;
+  }
+  return <img className={className} src={url} alt={alt} loading={lazy ? "lazy" : "eager"} onError={() => setFailed(true)} />;
 }
 
 function amenityIcon(name: string) {
@@ -347,7 +343,7 @@ function ListingCard({ listing, saved, onSave, onView }: { listing: Listing; sav
   return (
     <article className="listing-card">
       <div className="card-image">
-        <img src={samplePhoto(listing)} alt="Sample apartment interior" loading="lazy" />
+        <ListingPhoto key={listing.photos[0]} url={listing.photos[0]} alt={`Photo of ${listing.address}`} lazy />
         <div className="card-badges"><a className="badge" href={listing.sourceUrl} target="_blank" rel="noreferrer" aria-label={`${listing.type} — view original listing (opens in new tab)`}>{listing.type}</a>{listing.availableNow && <span className="availability-tag" title={`Available at time of collection. ${listing.updated}`}>Available now</span>}</div>
         <SaveButton saved={saved} toggle={onSave} />
       </div>
@@ -466,6 +462,21 @@ function CheckboxGroup({ title, options, selected, toggle }: { title: string; op
   return <fieldset><legend>{title}</legend>{options.map((o) => <label className="check-row" key={o}><input type="checkbox" checked={selected.includes(o)} onChange={() => toggle(o)} /><span className="box"><Icon name="check" size={14} /></span>{o}</label>)}</fieldset>;
 }
 
+function paginationItems(current: number, total: number) {
+  if (total <= 5) return Array.from({ length: total }, (_, index) => index + 1);
+
+  const start = Math.max(1, Math.min(current - 1, total - 2));
+  const visible = [...new Set([1, start, start + 1, start + 2, total])];
+
+  return visible.flatMap<number | string>((page, index) => {
+    const previous = visible[index - 1] ?? page;
+    const gap = page - previous;
+    if (gap > 2) return [`gap-before-${page}`, page];
+    if (gap === 2) return [previous + 1, page];
+    return [page];
+  });
+}
+
 function ListingsPage({ saved, toggle, view }: { saved: Set<string>; toggle: (id: string) => void; view: (l: Listing) => void }) {
   const [filters, setFilters] = useState<FilterState>(emptyFilters);
   const [groupSize, setGroupSize] = useState("");
@@ -555,7 +566,26 @@ function ListingsPage({ saved, toggle, view }: { saved: Set<string>; toggle: (id
             {active.length > 0 && <div className="active-chips">{active.map((a) => <button key={a} onClick={() => { const key = (Object.keys(filters) as (keyof FilterState)[]).find((k) => filters[k].includes(a)); if (key) update(key, a); }}>{a} <span>×</span></button>)}</div>}
           </div>
           {loading ? <p>Loading listings…</p> : error ? <p role="alert">{error}</p> : pageItems.length ? <div className="results-grid">{pageItems.map((l) => <ListingCard key={l.id} listing={l} saved={saved.has(l.id)} onSave={() => toggle(l.id)} onView={() => view(l)} />)}</div> : <EmptyState title="No listings match your search" text="Some of your requirements may be too restrictive. Try removing one or two filters to see more homes." action="Clear all filters" onAction={() => { setFilters(emptyFilters); setGroupSize(""); setPage(1); }} />}
-          {pages > 1 && <nav className="pagination" aria-label="Pagination"><button disabled={page === 1} onClick={() => setPage(page - 1)}>Previous</button>{Array.from({ length: pages }, (_, i) => i + 1).map((p) => <button className={p === page ? "current" : ""} onClick={() => setPage(p)} key={p}>{p}</button>)}<button disabled={page === pages} onClick={() => setPage(page + 1)}>Next</button><span>Showing {(page - 1) * 12 + 1}–{Math.min(page * 12, results.length)} of {results.length}</span></nav>}
+          {pages > 1 && (
+            <nav className="pagination" aria-label="Listings pagination">
+              <div className="pagination-controls">
+                <button type="button" aria-label="Previous page" disabled={page === 1} onClick={() => setPage(page - 1)}>
+                  <Icon name="chevron-left" size={18} />
+                </button>
+                {paginationItems(page, pages).map((item) =>
+                  typeof item === "number" ? (
+                    <button type="button" key={item} aria-label={`Page ${item}`} aria-current={item === page ? "page" : undefined} onClick={() => setPage(item)}>
+                      {item}
+                    </button>
+                  ) : <span className="pagination-gap" aria-hidden="true" key={item}>…</span>
+                )}
+                <button type="button" aria-label="Next page" disabled={page === pages} onClick={() => setPage(page + 1)}>
+                  <Icon name="chevron-right" size={18} />
+                </button>
+              </div>
+              <p className="pagination-summary" role="status">Showing {(page - 1) * 12 + 1}–{Math.min(page * 12, results.length)} of {results.length}</p>
+            </nav>
+          )}
         </section>
       </div>
     </main>
@@ -589,17 +619,38 @@ function ListingMap({ listing }: { listing: Listing }) {
   );
 }
 
+function ListingGallery({ listing }: { listing: Listing }) {
+  const [expanded, setExpanded] = useState(false);
+  const [cover, ...otherPhotos] = listing.photos;
+  const layout = listing.photos.length <= 1 ? "gallery-single" : listing.photos.length === 2 ? "gallery-pair" : "";
+  return (
+    <section aria-label="Listing photos">
+      <div className="gallery-actions">
+        <a className="btn btn-secondary" href={listing.sourceUrl} target="_blank" rel="noreferrer" aria-label="View original listing (opens in new tab)">
+          View original listing <Icon name="arrow" />
+        </a>
+        {otherPhotos.length > 0 && (
+          <button className="btn btn-secondary" type="button" aria-expanded={expanded} aria-controls="listing-photos" onClick={() => setExpanded(!expanded)}>
+            <Icon name="image" /> {expanded ? "Show fewer photos" : `Show ${listing.photos.length} collected photos`}
+          </button>
+        )}
+      </div>
+      <div className={`gallery ${expanded ? "gallery-expanded" : layout}`} id="listing-photos">
+        <ListingPhoto className="gallery-main" url={cover} alt={`Photo of ${listing.address}`} />
+        {otherPhotos.slice(0, expanded ? otherPhotos.length : 2).map((url, index) => (
+          <ListingPhoto key={url} className="gallery-secondary" url={url} alt={`Photo ${index + 2} of ${listing.address}`} lazy />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Details({ listing, saved, toggle, back }: { listing: Listing; saved: boolean; toggle: () => void; back: () => void }) {
   const detailAmenities = listing.amenities;
   return (
     <main className="detail-page">
       <button className="back-link" onClick={back}>← Back to listings</button>
-      <section className="gallery">
-        <img className="gallery-main" src={samplePhoto(listing)} alt="Sample living space" />
-        <img src={samplePhoto(listing, 2)} alt="Sample apartment interior" />
-        <img src={samplePhoto(listing, 5)} alt="Sample apartment room" />
-        <button><Icon name="image" /> View all photos</button>
-      </section>
+      <ListingGallery key={listing.id} listing={listing} />
       <div className="detail-layout">
         <article className="detail-main">
           <div className="detail-heading"><div><a className="badge inline" href={listing.sourceUrl} target="_blank" rel="noreferrer" aria-label={`${listing.type} — view original listing (opens in new tab)`}>{listing.type}</a>{listing.availableNow && <span className="availability-tag" title={`Available at time of collection. ${listing.updated}`}>Available now</span>}<span className="updated">{listing.updated}</span><h1>{listing.title}</h1><p><Icon name="pin" size={18} />{listing.address}, {listing.city}, NY</p></div><SaveButton saved={saved} toggle={toggle} label /></div>

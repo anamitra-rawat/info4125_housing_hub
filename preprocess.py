@@ -19,6 +19,8 @@ def process_listings(rows):
             raise ValueError(f'Missing or duplicate id: {listing_id}')
 
         listing = row.copy()
+        for key in ['listed_by', 'contact_phone', 'contact_email', 'contact_url']:
+            listing.pop(key, None)
         listing['id'] = listing_id
         for key, value in listing.items():
             if isinstance(value, str):

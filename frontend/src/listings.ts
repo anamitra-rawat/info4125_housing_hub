@@ -36,6 +36,8 @@ export const listings = Object.values(data).map((row) => ({
   utilities: row.utilities_included.map((value) => `${value === "internet" ? "Wi-Fi" : label(value)} Included`),
   source: sources[row.source] ?? row.source,
   sourceUrl: row.source_url,
+  photos: [...new Set([row.photo_url, ...(row.photo_urls ?? [])])]
+    .filter((url): url is string => typeof url === "string" && url.length > 0),
   scrapedAt: row.scraped_at,
   updated: `Collected ${dateLabel(row.scraped_at.slice(0, 10))}`,
   description: row.description || "Description not provided. Check the original listing.",

@@ -1,19 +1,22 @@
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from matching import RentalType, SortBy, UserPreferences, load_listings_from_json, match_listings
+from matching import Area, RentalType, SortBy, UserPreferences, load_listings_from_json, match_listings
 
 
 def get_matches(data):
     if not isinstance(data, dict):
         raise ValueError('Expected a preferences object')
-    allowed = {'price_buckets', 'bedrooms', 'bathrooms', 'lease_start_months', 'rental_types', 'group_size', 'sort_by',
+    allowed = {'price_buckets', 'bedrooms', 'bathrooms', 'lease_start_months', 'lease_end_months', 'preferred_areas',
+               'rental_types', 'group_size', 'sort_by',
                'want_washer_dryer', 'want_ac', 'want_heating', 'want_parking', 'want_furnished', 'want_gym',
                'want_water_covered', 'want_electricity_covered', 'want_wifi_covered'}
     if data.keys() - allowed:
         raise ValueError('Unknown preference')
     choices = {'price_buckets': ['<1000', '1000-2000', '2000+'], 'bedrooms': [0, 1, 2, 3, 4],
-               'bathrooms': [1, 2, 3], 'lease_start_months': [0, 1, 5, 8], 'rental_types': ['Leased', 'Sublet']}
+               'bathrooms': [1, 2, 3], 'lease_start_months': [0, 1, 5, 8], 'lease_end_months': [0, 5, 8, 12],
+               'preferred_areas': [area.value for area in Area],
+               'rental_types': ['Leased', 'Sublet']}
     for key, options in choices.items():
         values = data.get(key, [])
         if not isinstance(values, list) or any(value not in options for value in values):
@@ -26,6 +29,7 @@ def get_matches(data):
         raise ValueError('Group size must be between 1 and 19')
     values = data.copy()
     values['sort_by'] = SortBy(data.get('sort_by', 'recent'))
+    values['preferred_areas'] = [Area(value) for value in data.get('preferred_areas', [])]
     values['rental_types'] = [RentalType(value) for value in data.get('rental_types', [])]
     prefs = UserPreferences(**values)
     return [{'id': listing.listing_id, 'score': score}

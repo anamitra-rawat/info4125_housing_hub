@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { CircleMarker, MapContainer, Popup, TileLayer } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 
@@ -15,6 +15,9 @@ function yesNo(value: boolean | null) {
   return value === null ? "Contact management" : value ? "Yes" : "No";
 }
 
+const priceBuckets: Record<string, string> = { "Under $1,000": "<1000", "$1,000–$2,000": "1000-2000", "Over $2,000": "2000+" };
+const leaseStartMonths: Record<string, number> = { August: 8, January: 1, May: 5, Other: 0 };
+const leaseEndMonths: Record<string, number> = { December: 12, May: 5, August: 8, Other: 0 };
 const areas = ["North Campus", "South Campus", "West Campus", "Collegetown", "Downtown"];
 const amenityOptions = ["Laundry", "A/C", "Heating", "Parking", "Furnished", "Gym"];
 const utilityOptions = ["Water", "Electricity", "Wi-Fi"];
@@ -191,8 +194,6 @@ function LeaseDateSelect({ moveIn, moveOut, onMoveIn, onMoveOut }: {
   onMoveIn: (value: string) => void;
   onMoveOut: (value: string) => void;
 }) {
-  const startOptions = ["August", "January", "May", "Other"];
-  const endOptions = ["December", "May", "August", "Other"];
   const [open, setOpen] = useState(false);
   const [direction, setDirection] = useState<"down" | "up">("down");
   const [draftStart, setDraftStart] = useState(moveIn);
@@ -262,11 +263,11 @@ function LeaseDateSelect({ moveIn, moveOut, onMoveIn, onMoveOut }: {
           <div className="lease-date-columns">
             <fieldset>
               <legend>Move-in</legend>
-              {startOptions.map((option) => <button type="button" className={draftStart === option ? "selected" : ""} key={option} onClick={() => setDraftStart(option)}>{option}</button>)}
+              {Object.keys(leaseStartMonths).map((option) => <button type="button" className={draftStart === option ? "selected" : ""} key={option} onClick={() => setDraftStart(option)}>{option}</button>)}
             </fieldset>
             <fieldset>
               <legend>Move-out</legend>
-              {endOptions.map((option) => <button type="button" className={draftEnd === option ? "selected" : ""} key={option} onClick={() => setDraftEnd(option)}>{option}</button>)}
+              {Object.keys(leaseEndMonths).map((option) => <button type="button" className={draftEnd === option ? "selected" : ""} key={option} onClick={() => setDraftEnd(option)}>{option}</button>)}
             </fieldset>
           </div>
           <div className="lease-date-actions">
@@ -391,11 +392,17 @@ function ListingCard({ listing, saved, onSave, onView }: { listing: Listing; sav
   );
 }
 
-function Home({ navigate, view, saved, toggle }: { navigate: (p: Page) => void; view: (l: Listing) => void; saved: Set<string>; toggle: (id: string) => void }) {
+function Home({ onSearch, view, saved, toggle }: { onSearch: (selection: Partial<FilterState>) => void; view: (l: Listing) => void; saved: Set<string>; toggle: (id: string) => void }) {
   const [location, setLocation] = useState("");
   const [moveIn, setMoveIn] = useState("");
   const [moveOut, setMoveOut] = useState("");
   const [budget, setBudget] = useState("");
+  const search = () => onSearch({
+    prices: budget ? [budget] : [],
+    leaseStarts: moveIn ? [moveIn] : [],
+    leaseEnds: moveOut ? [moveOut] : [],
+    areas: location ? [location] : [],
+  });
   return (
     <main>
       <section className="hero" aria-labelledby="hero-title" aria-describedby="hero-image-description">
@@ -405,14 +412,14 @@ function Home({ navigate, view, saved, toggle }: { navigate: (p: Page) => void; 
             <h1 id="hero-title">Find off&#8209;campus housing that fits <em>your needs.</em></h1>
             <p>Search Ithaca rentals and sublets near Cornell by price, lease dates, area, and amenities.</p>
             <div className="hero-actions">
-              <Button onClick={() => navigate("listings")}>Find housing <Icon name="arrow" /></Button>
+              <Button onClick={search}>Find housing <Icon name="arrow" /></Button>
             </div>
           </div>
         </div>
-        <form className="quick-search" onSubmit={(e) => { e.preventDefault(); navigate("listings"); }}>
+        <form className="quick-search" onSubmit={(e) => { e.preventDefault(); search(); }}>
           <QuickSelect label="Area" placeholder="Choose area" value={location} options={areas} onChange={setLocation} />
           <LeaseDateSelect moveIn={moveIn} moveOut={moveOut} onMoveIn={setMoveIn} onMoveOut={setMoveOut} />
-          <QuickSelect label="Budget" placeholder="Choose budget" value={budget} options={["Under $1,000", "$1,000–$1,999", "$2,000+"]} onChange={setBudget} />
+          <QuickSelect label="Budget" placeholder="Choose budget" value={budget} options={Object.keys(priceBuckets)} onChange={setBudget} />
           <Button type="submit" className="search-submit"><Icon name="search" /> Search</Button>
         </form>
       </section>
@@ -426,7 +433,7 @@ function Home({ navigate, view, saved, toggle }: { navigate: (p: Page) => void; 
       </section>
 
       <section className="section featured">
-        <div className="section-row"><div><h2>New listings</h2></div><button onClick={() => navigate("listings")}>View all listings <Icon name="arrow" /></button></div>
+        <div className="section-row"><div><h2>New listings</h2></div><button onClick={() => onSearch({})}>View all listings <Icon name="arrow" /></button></div>
         <div className="featured-grid">{listings.slice(0, 3).map((l) => <ListingCard key={l.id} listing={l} saved={saved.has(l.id)} onSave={() => toggle(l.id)} onView={() => view(l)} />)}</div>
       </section>
     </main>
@@ -439,7 +446,6 @@ type FilterState = {
   bathrooms: string[];
   leaseStarts: string[];
   leaseEnds: string[];
-  leaseLengths: string[];
   areas: string[];
   types: string[];
   amenities: string[];
@@ -451,7 +457,6 @@ const emptyFilters: FilterState = {
   bathrooms: [],
   leaseStarts: [],
   leaseEnds: [],
-  leaseLengths: [],
   areas: [],
   types: [],
   amenities: [],
@@ -477,8 +482,10 @@ function paginationItems(current: number, total: number) {
   });
 }
 
-function ListingsPage({ saved, toggle, view }: { saved: Set<string>; toggle: (id: string) => void; view: (l: Listing) => void }) {
-  const [filters, setFilters] = useState<FilterState>(emptyFilters);
+function ListingsPage({ saved, toggle, view, filters, setFilters }: {
+  saved: Set<string>; toggle: (id: string) => void; view: (l: Listing) => void;
+  filters: FilterState; setFilters: Dispatch<SetStateAction<FilterState>>;
+}) {
   const [groupSize, setGroupSize] = useState("");
   const [sort, setSort] = useState<Sort>("recent");
   const [page, setPage] = useState(1);
@@ -487,14 +494,14 @@ function ListingsPage({ saved, toggle, view }: { saved: Set<string>; toggle: (id
     setFilters((f) => ({ ...f, [key]: f[key].includes(value) ? f[key].filter((x) => x !== value) : [...f[key], value] }));
     setPage(1);
   };
-  const active = Object.values(filters).flat();
+  const active = (Object.keys(filters) as (keyof FilterState)[]).flatMap((key) =>
+    filters[key].map((value) => ({ key, value }))
+  );
   const [results, setResults] = useState<Listing[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   useEffect(() => {
     const controller = new AbortController();
-    const prices: Record<string, string> = { "Under $1,000": "<1000", "$1,000–$2,000": "1000-2000", "Over $2,000": "2000+" };
-    const months: Record<string, number> = { Aug: 8, Jan: 1, May: 5, Other: 0 };
     setLoading(true);
     setError("");
     setResults([]);
@@ -503,10 +510,12 @@ function ListingsPage({ saved, toggle, view }: { saved: Set<string>; toggle: (id
       headers: { "Content-Type": "application/json" },
       signal: controller.signal,
       body: JSON.stringify({
-        price_buckets: filters.prices.map((value) => prices[value]),
+        price_buckets: filters.prices.map((value) => priceBuckets[value]),
         bedrooms: filters.bedrooms.map((value) => value === "Studio" ? 0 : parseInt(value)),
         bathrooms: filters.bathrooms.map((value) => parseInt(value)),
-        lease_start_months: filters.leaseStarts.map((value) => months[value]),
+        lease_start_months: filters.leaseStarts.map((value) => leaseStartMonths[value]),
+        lease_end_months: filters.leaseEnds.length ? filters.leaseEnds.map((value) => leaseEndMonths[value]) : undefined,
+        preferred_areas: filters.areas.length ? filters.areas : undefined,
         rental_types: filters.types.map((value) => value === "Lease" ? "Leased" : "Sublet"),
         group_size: groupSize ? Number(groupSize) : null,
         sort_by: sort === "low" ? "price_low" : sort === "high" ? "price_high" : "recent",
@@ -549,11 +558,11 @@ function ListingsPage({ saved, toggle, view }: { saved: Set<string>; toggle: (id
           <div className="filter-title"><div><h2>Filters</h2><small>Hard filters remove listings</small></div>{(active.length > 0 || groupSize) && <button onClick={() => { setFilters(emptyFilters); setGroupSize(""); setPage(1); }}>Clear all</button>}</div>
           <div className="filter-section-label"><span>Hard filters</span><small>Must match</small></div>
           <label className="group-filter">Group size<select value={groupSize} onChange={(e) => { setGroupSize(e.target.value); setPage(1); }}><option value="">Any group size</option>{Array.from({ length: 19 }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n} {n === 1 ? "person" : "people"}</option>)}</select></label>
-          <p className="filter-note">Capacity assumes one person per bedroom; rooms and studios fit one. End dates and neighborhoods are not provided.</p>
-          <CheckboxGroup title="Price per person" options={["Under $1,000", "$1,000–$2,000", "Over $2,000"]} selected={filters.prices} toggle={(v) => update("prices", v)} />
+          <p className="filter-note">Capacity assumes one person per bedroom. Rooms and studios fit one.</p>
+          <CheckboxGroup title="Price per person" options={Object.keys(priceBuckets)} selected={filters.prices} toggle={(v) => update("prices", v)} />
           <CheckboxGroup title="Bedrooms" options={["Studio", "1", "2", "3", "4+"]} selected={filters.bedrooms} toggle={(v) => update("bedrooms", v)} />
           <CheckboxGroup title="Bathrooms" options={["1", "2", "3+"]} selected={filters.bathrooms} toggle={(v) => update("bathrooms", v)} />
-          <CheckboxGroup title="Lease starts" options={["Aug", "Jan", "May", "Other"]} selected={filters.leaseStarts} toggle={(v) => update("leaseStarts", v)} />
+          <CheckboxGroup title="Lease starts" options={Object.keys(leaseStartMonths)} selected={filters.leaseStarts} toggle={(v) => update("leaseStarts", v)} />
           <CheckboxGroup title="Rental type" options={["Lease", "Sublet"]} selected={filters.types} toggle={(v) => update("types", v)} />
           <div className="filter-section-label preference-label"><span>Preferences</span><small>Rank higher when matched</small></div>
           <CheckboxGroup title="Amenities" options={amenityOptions} selected={filters.amenities} toggle={(v) => update("amenities", v)} />
@@ -563,7 +572,14 @@ function ListingsPage({ saved, toggle, view }: { saved: Set<string>; toggle: (id
         <section className="results-content">
           <div className="results-meta">
             <p role="status">{loading ? "Finding matches…" : error ? "Matches unavailable" : <><strong>{results.length} listings</strong> match your search</>}</p>
-            {active.length > 0 && <div className="active-chips">{active.map((a) => <button key={a} onClick={() => { const key = (Object.keys(filters) as (keyof FilterState)[]).find((k) => filters[k].includes(a)); if (key) update(key, a); }}>{a} <span>×</span></button>)}</div>}
+            {active.length > 0 && (
+              <div className="active-chips">
+                {active.map(({ key, value }) => {
+                  const label = key === "leaseStarts" ? `Starts: ${value}` : key === "leaseEnds" ? `Ends: ${value}` : value;
+                  return <button key={`${key}-${value}`} aria-label={`Remove ${label} filter`} onClick={() => update(key, value)}>{label} <span aria-hidden="true">×</span></button>;
+                })}
+              </div>
+            )}
           </div>
           {loading ? <p>Loading listings…</p> : error ? <p role="alert">{error}</p> : pageItems.length ? <div className="results-grid">{pageItems.map((l) => <ListingCard key={l.id} listing={l} saved={saved.has(l.id)} onSave={() => toggle(l.id)} onView={() => view(l)} />)}</div> : <EmptyState title="No listings match your search" text="Some of your requirements may be too restrictive. Try removing one or two filters to see more homes." action="Clear all filters" onAction={() => { setFilters(emptyFilters); setGroupSize(""); setPage(1); }} />}
           {pages > 1 && (
@@ -722,6 +738,7 @@ export default function App() {
   const [selected, setSelected] = useState<Listing>(initialRoute.listing);
   const [saved, setSaved] = useState<Set<string>>(new Set());
   const [previousPage, setPreviousPage] = useState<Page>("listings");
+  const [filters, setFilters] = useState<FilterState>(emptyFilters);
   useEffect(() => {
     if (!window.location.hash) window.history.replaceState(null, "", routeFor(page, selected));
     const syncRoute = () => {
@@ -738,6 +755,10 @@ export default function App() {
     window.location.hash = routeFor(p, selected);
     window.scrollTo(0, 0);
   };
+  const search = (selection: Partial<FilterState>) => {
+    setFilters({ ...emptyFilters, ...selection });
+    navigate("listings");
+  };
   const view = (l: Listing) => {
     setPreviousPage(page === "saved" ? "saved" : "listings");
     setSelected(l);
@@ -749,8 +770,8 @@ export default function App() {
   return (
     <div className="app">
       <Nav page={page} navigate={navigate} savedCount={saved.size} />
-      {page === "home" && <Home navigate={navigate} view={view} saved={saved} toggle={toggle} />}
-      {page === "listings" && <ListingsPage saved={saved} toggle={toggle} view={view} />}
+      {page === "home" && <Home onSearch={search} view={view} saved={saved} toggle={toggle} />}
+      {page === "listings" && <ListingsPage saved={saved} toggle={toggle} view={view} filters={filters} setFilters={setFilters} />}
       {page === "details" && <Details listing={selected} saved={saved.has(selected.id)} toggle={() => toggle(selected.id)} back={() => navigate(previousPage)} />}
       {page === "saved" && <SavedPage savedListings={listings.filter((l) => saved.has(l.id))} toggle={toggle} view={view} browse={() => navigate("listings")} />}
       {page === "about" && <About browse={() => navigate("listings")} />}

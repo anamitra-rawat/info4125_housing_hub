@@ -57,6 +57,7 @@ function Icon({ name, size = 20 }: { name: string; size?: number }) {
     check: <path d="m5 12 4 4L19 6" />,
     "chevron-left": <path d="m15 18-6-6 6-6" />,
     "chevron-right": <path d="m9 18 6-6-6-6" />,
+    walk: <><circle cx="13" cy="4.5" r="1.8" /><path d="m12 8-1.5 6M10.5 14 8 20.5M10.5 14l3 2.5 1 4M7.5 11.5 10 8.7l2-.7 2.5 2.5 2.5 1" /></>,
   };
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
 }
@@ -328,18 +329,59 @@ function PhotoCarousel({ photos, alt, index, setIndex, lazy = false, preloadNext
 }) {
   const count = photos.length;
   const go = (step: number) => setIndex((index + step + count) % count);
+  const nextUrl = count > 1 ? photos[(index + 1) % count] : undefined;
+  useEffect(() => {
+    if (preloadNext && nextUrl) new Image().src = nextUrl;
+  }, [preloadNext, nextUrl]);
   return (
     <div className="photo-carousel">
       <ListingPhoto key={photos[index]} url={photos[index]} alt={count > 1 ? `${alt} (photo ${index + 1} of ${count})` : alt} lazy={lazy && index === 0} />
       {count > 1 && (
         <>
-          <button className="carousel-arrow prev" type="button" onClick={(e) => { e.stopPropagation(); go(-1); }} aria-label="Previous photo"><Icon name="arrow" size={18} /></button>
-          <button className="carousel-arrow next" type="button" onClick={(e) => { e.stopPropagation(); go(1); }} aria-label="Next photo"><Icon name="arrow" size={18} /></button>
+          <button className="carousel-arrow prev" type="button" onClick={(e) => { e.stopPropagation(); go(-1); }} aria-label="Previous photo"><Icon name="chevron-left" size={20} /></button>
+          <button className="carousel-arrow next" type="button" onClick={(e) => { e.stopPropagation(); go(1); }} aria-label="Next photo"><Icon name="chevron-right" size={20} /></button>
           <span className="carousel-count" aria-hidden="true">{index + 1} / {count}</span>
-          {preloadNext && <img className="carousel-preload" src={photos[(index + 1) % count]} alt="" aria-hidden="true" />}
         </>
       )}
     </div>
+  );
+}
+
+const CAMPUS_DESTINATION = "Ho Plaza, Cornell University, Ithaca, NY";
+const MAX_WALK_MINUTES = 45;
+
+function commute(listing: Listing) {
+  if (listing.walkMinutes === null) return null;
+  if (listing.walkMinutes <= MAX_WALK_MINUTES) {
+    return { short: `${listing.walkMinutes} min walk`, long: `${listing.walkMinutes} min walk to campus` };
+  }
+  const miles = listing.distanceKm === null ? null : (listing.distanceKm * 0.621).toFixed(1);
+  return miles ? { short: `${miles} mi away`, long: `${miles} mi from campus` } : null;
+}
+
+function directionsUrl(listing: Listing) {
+  const origin = listing.lat !== null && listing.lng !== null ? `${listing.lat},${listing.lng}` : `${listing.address}, ${listing.city}, NY`;
+  const mode = listing.walkMinutes !== null && listing.walkMinutes <= MAX_WALK_MINUTES ? "walking" : "transit";
+  const params = new URLSearchParams({ api: "1", origin, destination: CAMPUS_DESTINATION, travelmode: mode });
+  return `https://www.google.com/maps/dir/?${params}`;
+}
+
+function NavigateLink({ listing, className = "navigate-link" }: { listing: Listing; className?: string }) {
+  return (
+    <a className={className} href={directionsUrl(listing)} target="_blank" rel="noreferrer" aria-label={`Navigate to campus from ${listing.address} (opens Google Maps in a new tab)`}>
+      Navigate <Icon name="arrow" size={14} />
+    </a>
+  );
+}
+
+function CommuteLine({ listing }: { listing: Listing }) {
+  const info = commute(listing);
+  return (
+    <p className="commute">
+      <Icon name="walk" size={18} />
+      <span>{info ? info.long : "Distance to campus unavailable"}</span>
+      <NavigateLink listing={listing} />
+    </p>
   );
 }
 
@@ -420,6 +462,7 @@ function QuickView({ listing, saved, toggle, close, viewDetails }: {
           <div className="quick-view-body">
             <h2 id="quick-view-title">{listing.title}</h2>
             <p className="location"><Icon name="pin" size={17} />{listing.address}, {listing.city}, NY</p>
+            <CommuteLine listing={listing} />
             <p className="quick-view-price"><strong>{money(listing.price)}</strong> / person / month</p>
             <p className="quick-view-total">{money(listing.totalRent)} total monthly rent{listing.priceGuessed && " · per-person price estimated"}</p>
             <div className="quick-view-facts">
@@ -515,6 +558,7 @@ function ListingCard({ listing, saved, onSave, onView }: { listing: Listing; sav
         <div className="facts">
           <span><Icon name="bed" />{listing.beds === 0 ? "Studio" : listing.beds === null ? "Bedrooms: Contact management" : `${listing.beds} Beds`}</span>
           <span><Icon name="bath" />{listing.baths === null ? "Bathrooms: Contact management" : `${listing.baths} Bath${listing.baths !== 1 ? "s" : ""}`}</span>
+          {commute(listing) && <span><Icon name="walk" />{commute(listing)!.short}</span>}
         </div>
         <p className="dates"><Icon name="calendar" size={18} />{listing.start} – {listing.end} {listing.length === null ? "" : `(${listing.length} mo.)`}</p>
         <div
@@ -830,7 +874,7 @@ function Details({ listing, saved, toggle, back }: { listing: Listing; saved: bo
           <section className="detail-section"><h2>About this home</h2><p>{listing.description}</p></section>
           <section className="detail-section"><h2>Amenities</h2><div className="amenity-list">{!detailAmenities.length && <span>Contact management</span>}{detailAmenities.map((a) => <span key={a}><Icon name={amenityIcon(a)} />{a}</span>)}</div></section>
           <section className="detail-section"><h2>Utilities covered</h2><div className="amenity-list">{!listing.utilities.length && <span>Contact management</span>}{listing.utilities.map((a) => <span key={a}><Icon name={amenityIcon(a)} />{a}</span>)}</div></section>
-          <section className="detail-section"><h2>Location</h2><ListingMap listing={listing} /></section>
+          <section className="detail-section"><h2>Location</h2><CommuteLine listing={listing} /><ListingMap listing={listing} /></section>
         </article>
         <aside className="source-card">
           <span className="eyebrow">Listing details</span>

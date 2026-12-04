@@ -43,6 +43,8 @@ export const listings = Object.values(data).map((row) => ({
   description: row.description || "Description not provided. Check the original listing.",
   lat: row.latitude as number | null,
   lng: row.longitude as number | null,
+  walkMinutes: row.walk_minutes_est as number | null,
+  distanceKm: row.distance_to_campus_km as number | null,
   priceGuessed: row.price_basis_guessed,
   availableNow: row.available_now === true,
 }));

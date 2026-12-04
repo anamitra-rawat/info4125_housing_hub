@@ -145,8 +145,15 @@ h1, h2 { font-family: var(--serif); font-weight: 400; }
 .card-heading h3 { font-family: var(--serif); font-size: 1.28rem; font-weight: 400; line-height: 1.25; margin-bottom: .45rem; }
 .card-heading p { color: var(--muted); font-size: .72rem; }
 .card-heading p strong { color: var(--wine); font-family: var(--serif); font-size: 1.35rem; font-weight: 400; }
+.commute { align-items: center; color: var(--ink); display: flex; flex-wrap: wrap; font-size: .76rem; gap: .42rem; margin: -.4rem 0 1rem; }
+.commute svg { color: var(--wine); }
+.detail-section .commute { font-size: .85rem; margin: 0 0 1rem; }
+.navigate-link { align-items: center; border: 1px solid var(--wine); border-radius: 999px; color: var(--wine); display: inline-flex; font-size: .68rem; font-weight: 700; gap: .3rem; margin-left: .35rem; padding: .25rem .7rem; text-decoration: none; transition: background .18s ease, color .18s ease; }
+.navigate-link .icon-img { background: var(--wine); transition: background .18s ease; }
+.navigate-link:hover, .navigate-link:focus-visible { background: var(--wine); color: white; }
+.navigate-link:hover .icon-img, .navigate-link:focus-visible .icon-img { background: white; }
 .location, .dates { align-items: center; color: var(--muted); display: flex; font-size: .76rem; gap: .42rem; margin-bottom: 1rem; }
-.facts { border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); display: flex; gap: 1.35rem; margin-bottom: .9rem; padding: .75rem 0; }
+.facts { border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .5rem 1.35rem; margin-bottom: .9rem; padding: .75rem 0; }
 .facts span { align-items: center; display: flex; font-size: .75rem; gap: .4rem; }
 .dates { margin-bottom: .85rem; }
 .amenity-tooltip-wrap { cursor: pointer; margin-bottom: 1rem; outline: 0; position: relative; }
@@ -171,10 +178,8 @@ h1, h2 { font-family: var(--serif); font-weight: 400; }
 
 .photo-carousel { height: 100%; position: relative; width: 100%; }
 .photo-carousel > img, .photo-carousel > .photo-unavailable { display: block; height: 100%; object-fit: cover; width: 100%; }
-.carousel-preload { display: none; }
 .carousel-arrow { align-items: center; background: rgba(255,253,249,.94); border: 1px solid rgba(111,45,50,.45); border-radius: 50%; color: var(--wine); display: flex; height: 36px; justify-content: center; opacity: 0; padding: 0; position: absolute; top: 50%; transform: translateY(-50%); transition: opacity .18s ease, background .18s ease, color .18s ease; width: 36px; z-index: 3; }
 .carousel-arrow.prev { left: .6rem; }
-.carousel-arrow.prev svg { transform: rotate(180deg); }
 .carousel-arrow.next { right: .6rem; }
 .carousel-arrow:hover { background: var(--wine); color: white; }
 .listing-card:hover .carousel-arrow, .carousel-arrow:focus-visible, .quick-view .carousel-arrow { opacity: 1; }

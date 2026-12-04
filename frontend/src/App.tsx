@@ -316,6 +316,33 @@ function SaveButton({ saved, toggle, label = false }: { saved: boolean; toggle: 
   );
 }
 
+const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function PhotoCarousel({ photos, alt, index, setIndex, lazy = false, preloadNext = false }: {
+  photos: string[];
+  alt: string;
+  index: number;
+  setIndex: (index: number) => void;
+  lazy?: boolean;
+  preloadNext?: boolean;
+}) {
+  const count = photos.length;
+  const go = (step: number) => setIndex((index + step + count) % count);
+  return (
+    <div className="photo-carousel">
+      <ListingPhoto key={photos[index]} url={photos[index]} alt={count > 1 ? `${alt} (photo ${index + 1} of ${count})` : alt} lazy={lazy && index === 0} />
+      {count > 1 && (
+        <>
+          <button className="carousel-arrow prev" type="button" onClick={(e) => { e.stopPropagation(); go(-1); }} aria-label="Previous photo"><Icon name="arrow" size={18} /></button>
+          <button className="carousel-arrow next" type="button" onClick={(e) => { e.stopPropagation(); go(1); }} aria-label="Next photo"><Icon name="arrow" size={18} /></button>
+          <span className="carousel-count" aria-hidden="true">{index + 1} / {count}</span>
+          {preloadNext && <img className="carousel-preload" src={photos[(index + 1) % count]} alt="" aria-hidden="true" />}
+        </>
+      )}
+    </div>
+  );
+}
+
 const QuickViewContext = createContext<(listing: Listing) => void>(() => {});
 
 function QuickView({ listing, saved, toggle, close, viewDetails }: {
@@ -330,6 +357,21 @@ function QuickView({ listing, saved, toggle, close, viewDetails }: {
   const panelRef = useRef<HTMLElement>(null);
   const photos = listing.photos;
   const features = [...listing.amenities, ...listing.utilities];
+  const activeThumbRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    activeThumbRef.current?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [photoIndex]);
+
+  useEffect(() => {
+    if (photos.length < 2) return;
+    const onArrow = (event: KeyboardEvent) => {
+      if (event.key === "ArrowRight") setPhotoIndex((i) => (i + 1) % photos.length);
+      if (event.key === "ArrowLeft") setPhotoIndex((i) => (i - 1 + photos.length) % photos.length);
+    };
+    document.addEventListener("keydown", onArrow);
+    return () => document.removeEventListener("keydown", onArrow);
+  }, [photos.length]);
 
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
@@ -363,13 +405,13 @@ function QuickView({ listing, saved, toggle, close, viewDetails }: {
         </div>
         <div className="quick-view-scroll">
           <div className="quick-view-photo">
-            <ListingPhoto key={photos[photoIndex]} url={photos[photoIndex]} alt={`Photo ${photoIndex + 1} of ${listing.address}`} />
+            <PhotoCarousel photos={photos} alt={`Photo of ${listing.address}`} index={photoIndex} setIndex={setPhotoIndex} preloadNext />
             <div className="card-badges"><span className="badge">{listing.type}</span>{listing.availableNow && <span className="availability-tag">Available now</span>}</div>
           </div>
           {photos.length > 1 && (
             <div className="quick-view-thumbs" aria-label="Choose photo">
-              {photos.slice(0, 6).map((url, index) => (
-                <button key={url} type="button" className={index === photoIndex ? "active" : ""} onClick={() => setPhotoIndex(index)} aria-label={`Show photo ${index + 1}`} aria-pressed={index === photoIndex}>
+              {photos.map((url, index) => (
+                <button key={url} ref={index === photoIndex ? activeThumbRef : undefined} type="button" className={index === photoIndex ? "active" : ""} onClick={() => setPhotoIndex(index)} aria-label={`Show photo ${index + 1}`} aria-pressed={index === photoIndex}>
                   <ListingPhoto url={url} alt="" lazy />
                 </button>
               ))}
@@ -417,6 +459,16 @@ function ListingCard({ listing, saved, onSave, onView }: { listing: Listing; sav
   const amenitiesRef = useRef<HTMLDivElement>(null);
   const amenitiesVisible = amenitiesPinned || amenitiesHovered;
   const openQuickView = useContext(QuickViewContext);
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const [hovering, setHovering] = useState(false);
+  const [manualPhoto, setManualPhoto] = useState(false);
+  const photoCount = listing.photos.length;
+
+  useEffect(() => {
+    if (!hovering || manualPhoto || photoCount < 2 || prefersReducedMotion()) return;
+    const timer = window.setInterval(() => setPhotoIndex((i) => (i + 1) % photoCount), 1300);
+    return () => window.clearInterval(timer);
+  }, [hovering, manualPhoto, photoCount]);
 
   useEffect(() => {
     if (!amenitiesPinned) return;
@@ -435,9 +487,20 @@ function ListingCard({ listing, saved, onSave, onView }: { listing: Listing; sav
   }, [amenitiesPinned]);
 
   return (
-    <article className="listing-card">
+    <article
+      className="listing-card"
+      tabIndex={0}
+      aria-label={`${listing.title}, ${money(listing.price)} per person per month. Press Enter to view details.`}
+      onKeyDown={(event) => { if (event.key === "Enter" && event.target === event.currentTarget) onView(); }}
+      onMouseEnter={() => setHovering(true)}
+      onMouseLeave={() => { setHovering(false); setManualPhoto(false); setPhotoIndex(0); }}
+      onClick={(event) => {
+        if ((event.target as HTMLElement).closest('a, button, [role="button"]')) return;
+        onView();
+      }}
+    >
       <div className="card-image">
-        <ListingPhoto key={listing.photos[0]} url={listing.photos[0]} alt={`Photo of ${listing.address}`} lazy />
+        <PhotoCarousel photos={listing.photos} alt={`Photo of ${listing.address}`} index={photoIndex} setIndex={(i) => { setManualPhoto(true); setPhotoIndex(i); }} lazy preloadNext={hovering} />
         <div className="card-badges"><a className="badge" href={listing.sourceUrl} target="_blank" rel="noreferrer" aria-label={`${listing.type} — view original listing (opens in new tab)`}>{listing.type}</a>{listing.availableNow && <span className="availability-tag" title={`Available at time of collection. ${listing.updated}`}>Available now</span>}</div>
         <SaveButton saved={saved} toggle={onSave} />
         <button className="quick-view-trigger" type="button" onClick={() => openQuickView(listing)} aria-haspopup="dialog" aria-label={`Quick view: ${listing.title}`}>Quick view</button>
@@ -479,7 +542,6 @@ function ListingCard({ listing, saved, onSave, onView }: { listing: Listing; sav
         </div>
         <div className="card-footer">
           <small>via {listing.source}</small>
-          <button onClick={onView}>View details <Icon name="arrow" size={18} /></button>
         </div>
       </div>
     </article>

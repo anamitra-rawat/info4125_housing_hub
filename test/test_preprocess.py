@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from matching import SortBy, UserPreferences, load_listings_from_json, match_listings
+from matching import Area, SortBy, UserPreferences, load_listings_from_json, match_listings
 from preprocess import DEFAULT_INPUT, process_listings
 
 
@@ -18,12 +18,14 @@ class TestPreprocessing(unittest.TestCase):
         self.assertNotIn('csp:76905', self.processed)
         self.assertNotIn('csp:78634', self.processed)
         self.assertEqual(max(row['group_capacity'] or 0 for row in self.processed.values()), 19)
+        valid_areas = {area.value for area in Area}
         for row in self.raw:
             if row['id'] not in self.processed:
                 continue
             cleaned = self.processed[row['id']]
             for key in ['price_per_person', 'furnished', 'pets_allowed', 'laundry', 'parking', 'lease_end', 'sqft']:
                 self.assertEqual(cleaned[key], row[key])
+            self.assertIn(cleaned['area'], valid_areas)
             self.assertIsInstance(cleaned['amenities'], list)
             self.assertEqual(cleaned['price_basis_guessed'], 'price_basis_guessed' in row['data_quality_flags'])
             if row['space_type'] == 'room':
@@ -36,6 +38,8 @@ class TestPreprocessing(unittest.TestCase):
     def test_matching_real_data(self):
         listings = load_listings_from_json()
         self.assertEqual(len(listings), 307)
+        for area in Area:
+            self.assertTrue(match_listings(listings, UserPreferences(preferred_areas=[area])))
         results = match_listings(listings, UserPreferences(group_size=10, sort_by=SortBy.PRICE_LOW))
         self.assertTrue(results)
         self.assertTrue(all(row.group_capacity >= 10 for row, score in results))

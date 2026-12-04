@@ -56,7 +56,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "North Campus"
   },
   "csp:87330": {
     "id": "csp:87330",
@@ -113,7 +113,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "csp:48233": {
     "id": "csp:48233",
@@ -180,7 +180,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "csp:85097": {
     "id": "csp:85097",
@@ -239,7 +239,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "csp:85096": {
     "id": "csp:85096",
@@ -299,7 +299,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "csp:21495": {
     "id": "csp:21495",
@@ -362,7 +362,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "csp:17116": {
     "id": "csp:17116",
@@ -426,7 +426,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "csp:27030": {
     "id": "csp:27030",
@@ -485,7 +485,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "csp:48147": {
     "id": "csp:48147",
@@ -552,7 +552,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "csp:17112": {
     "id": "csp:17112",
@@ -616,7 +616,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "csp:48232": {
     "id": "csp:48232",
@@ -683,7 +683,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "csp:17114": {
     "id": "csp:17114",
@@ -751,7 +751,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "csp:48234": {
     "id": "csp:48234",
@@ -821,7 +821,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "csp:52517": {
     "id": "csp:52517",
@@ -887,7 +887,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "csp:27032": {
     "id": "csp:27032",
@@ -954,7 +954,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "csp:27034": {
     "id": "csp:27034",
@@ -1013,7 +1013,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "ithacarents:91": {
     "id": "ithacarents:91",
@@ -1084,7 +1084,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "South Campus"
   },
   "ithacarents:105": {
     "id": "ithacarents:105",
@@ -1177,7 +1177,7 @@
     ],
     "group_capacity": 2,
     "price_basis_guessed": true,
-    "area": null
+    "area": "Collegetown"
   },
   "ithacarents:351": {
     "id": "ithacarents:351",
@@ -1274,7 +1274,7 @@
     ],
     "group_capacity": 3,
     "price_basis_guessed": true,
-    "area": null
+    "area": "Collegetown"
   },
   "ithacarents:370": {
     "id": "ithacarents:370",
@@ -1365,7 +1365,7 @@
     ],
     "group_capacity": 3,
     "price_basis_guessed": true,
-    "area": null
+    "area": "Collegetown"
   },
   "ithacarents:426": {
     "id": "ithacarents:426",
@@ -1442,7 +1442,7 @@
     ],
     "group_capacity": 3,
     "price_basis_guessed": true,
-    "area": null
+    "area": "South Campus"
   },
   "ithacarents:635": {
     "id": "ithacarents:635",
@@ -1522,7 +1522,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "North Campus"
   },
   "ithacarents:1075": {
     "id": "ithacarents:1075",
@@ -1610,7 +1610,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "Downtown"
   },
   "ithacarents:1428": {
     "id": "ithacarents:1428",
@@ -1703,7 +1703,7 @@
     ],
     "group_capacity": 3,
     "price_basis_guessed": true,
-    "area": null
+    "area": "South Campus"
   },
   "ithacarents:1437": {
     "id": "ithacarents:1437",
@@ -1791,7 +1791,7 @@
     ],
     "group_capacity": 2,
     "price_basis_guessed": true,
-    "area": null
+    "area": "South Campus"
   },
   "ithacarents:1616": {
     "id": "ithacarents:1616",
@@ -1879,7 +1879,7 @@
     ],
     "group_capacity": 2,
     "price_basis_guessed": true,
-    "area": null
+    "area": "South Campus"
   },
   "ithacarents:2269": {
     "id": "ithacarents:2269",
@@ -1971,7 +1971,7 @@
     ],
     "group_capacity": 3,
     "price_basis_guessed": true,
-    "area": null
+    "area": "South Campus"
   },
   "ithacarents:2686": {
     "id": "ithacarents:2686",
@@ -2072,7 +2072,7 @@
     ],
     "group_capacity": 2,
     "price_basis_guessed": true,
-    "area": null
+    "area": "North Campus"
   },
   "ithacarents:2843": {
     "id": "ithacarents:2843",
@@ -2160,7 +2160,7 @@
     ],
     "group_capacity": 2,
     "price_basis_guessed": true,
-    "area": null
+    "area": "North Campus"
   },
   "ithacarents:2901": {
     "id": "ithacarents:2901",
@@ -2251,7 +2251,7 @@
     ],
     "group_capacity": 3,
     "price_basis_guessed": true,
-    "area": null
+    "area": "Downtown"
   },
   "ithacarents:2975": {
     "id": "ithacarents:2975",
@@ -2347,7 +2347,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "ithacarents:3040": {
     "id": "ithacarents:3040",
@@ -2443,7 +2443,7 @@
     ],
     "group_capacity": 3,
     "price_basis_guessed": true,
-    "area": null
+    "area": "Downtown"
   },
   "ithacarents:3216": {
     "id": "ithacarents:3216",
@@ -2536,7 +2536,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "North Campus"
   },
   "ithacarents:3324": {
     "id": "ithacarents:3324",
@@ -2616,7 +2616,7 @@
     ],
     "group_capacity": 6,
     "price_basis_guessed": true,
-    "area": null
+    "area": "Collegetown"
   },
   "ithacarents:3331": {
     "id": "ithacarents:3331",
@@ -2698,7 +2698,7 @@
     ],
     "group_capacity": 6,
     "price_basis_guessed": true,
-    "area": null
+    "area": "Collegetown"
   },
   "ithacarents:3490": {
     "id": "ithacarents:3490",
@@ -2792,7 +2792,7 @@
     ],
     "group_capacity": 3,
     "price_basis_guessed": true,
-    "area": null
+    "area": "West Campus"
   },
   "ithacarents:3525": {
     "id": "ithacarents:3525",
@@ -2884,7 +2884,7 @@
     ],
     "group_capacity": 7,
     "price_basis_guessed": true,
-    "area": null
+    "area": "South Campus"
   },
   "ithacarents:3526": {
     "id": "ithacarents:3526",
@@ -2971,7 +2971,7 @@
     ],
     "group_capacity": 4,
     "price_basis_guessed": true,
-    "area": null
+    "area": "South Campus"
   },
   "ithacarents:3591": {
     "id": "ithacarents:3591",
@@ -3040,7 +3040,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "Collegetown"
   },
   "ithacarents:3764": {
     "id": "ithacarents:3764",
@@ -3127,7 +3127,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "ithacarents:3947": {
     "id": "ithacarents:3947",
@@ -3216,7 +3216,7 @@
     ],
     "group_capacity": 3,
     "price_basis_guessed": true,
-    "area": null
+    "area": "South Campus"
   },
   "ithacarents:4027": {
     "id": "ithacarents:4027",
@@ -3290,7 +3290,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "South Campus"
   },
   "ithacarents:4102": {
     "id": "ithacarents:4102",
@@ -3386,7 +3386,7 @@
     ],
     "group_capacity": 2,
     "price_basis_guessed": true,
-    "area": null
+    "area": "Downtown"
   },
   "ithacarents:4159": {
     "id": "ithacarents:4159",
@@ -3464,7 +3464,7 @@
     ],
     "group_capacity": 3,
     "price_basis_guessed": true,
-    "area": null
+    "area": "South Campus"
   },
   "ithacarents:4254": {
     "id": "ithacarents:4254",
@@ -3554,7 +3554,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "Collegetown"
   },
   "ithacarents:4286": {
     "id": "ithacarents:4286",
@@ -3652,7 +3652,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "Downtown"
   },
   "ithacarents:4304": {
     "id": "ithacarents:4304",
@@ -3741,7 +3741,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "Collegetown"
   },
   "ithacarents:4309": {
     "id": "ithacarents:4309",
@@ -3831,7 +3831,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "ithacarents:4310": {
     "id": "ithacarents:4310",
@@ -3922,7 +3922,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "North Campus"
   },
   "ithacarents:4312": {
     "id": "ithacarents:4312",
@@ -4001,7 +4001,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "North Campus"
   },
   "ithacarents:4313": {
     "id": "ithacarents:4313",
@@ -4099,7 +4099,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "West Campus"
   },
   "ithacarents:4328": {
     "id": "ithacarents:4328",
@@ -4191,7 +4191,7 @@
     ],
     "group_capacity": 3,
     "price_basis_guessed": true,
-    "area": null
+    "area": "South Campus"
   },
   "ithacarents:4333": {
     "id": "ithacarents:4333",
@@ -4286,7 +4286,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "West Campus"
   },
   "ithacarents:4369": {
     "id": "ithacarents:4369",
@@ -4367,7 +4367,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "Collegetown"
   },
   "ithacarents:4416": {
     "id": "ithacarents:4416",
@@ -4447,7 +4447,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "Collegetown"
   },
   "ithacarents:4417": {
     "id": "ithacarents:4417",
@@ -4531,7 +4531,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "Collegetown"
   },
   "ithacarents:4419": {
     "id": "ithacarents:4419",
@@ -4612,7 +4612,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "Collegetown"
   },
   "ithacarents:4443": {
     "id": "ithacarents:4443",
@@ -4694,7 +4694,7 @@
     ],
     "group_capacity": 2,
     "price_basis_guessed": true,
-    "area": null
+    "area": "South Campus"
   },
   "ithacarents:4451": {
     "id": "ithacarents:4451",
@@ -4785,7 +4785,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "North Campus"
   },
   "ithacarents:4511": {
     "id": "ithacarents:4511",
@@ -4854,7 +4854,7 @@
     ],
     "group_capacity": 4,
     "price_basis_guessed": true,
-    "area": null
+    "area": "North Campus"
   },
   "ithacarents:4515": {
     "id": "ithacarents:4515",
@@ -4946,7 +4946,7 @@
     ],
     "group_capacity": 5,
     "price_basis_guessed": true,
-    "area": null
+    "area": "North Campus"
   },
   "ithacarents:4528": {
     "id": "ithacarents:4528",
@@ -5008,7 +5008,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "ithacarents:4529": {
     "id": "ithacarents:4529",
@@ -5077,7 +5077,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "Collegetown"
   },
   "ithacarents:4530": {
     "id": "ithacarents:4530",
@@ -5140,7 +5140,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "West Campus"
   },
   "ithacarents:4531": {
     "id": "ithacarents:4531",
@@ -5205,7 +5205,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "West Campus"
   },
   "ithacarents:4532": {
     "id": "ithacarents:4532",
@@ -5266,7 +5266,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "West Campus"
   },
   "ithacarents:4533": {
     "id": "ithacarents:4533",
@@ -5329,7 +5329,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "West Campus"
   },
   "ithacarents:4534": {
     "id": "ithacarents:4534",
@@ -5396,7 +5396,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "West Campus"
   },
   "ithacarents:4535": {
     "id": "ithacarents:4535",
@@ -5461,7 +5461,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "ithacarents:4536": {
     "id": "ithacarents:4536",
@@ -5527,7 +5527,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "Collegetown"
   },
   "ithacarents:4538": {
     "id": "ithacarents:4538",
@@ -5592,7 +5592,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "ithacarents:4539": {
     "id": "ithacarents:4539",
@@ -5656,7 +5656,7 @@
     "data_quality_flags": [],
     "group_capacity": 5,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "ithacarents:4540": {
     "id": "ithacarents:4540",
@@ -5723,7 +5723,7 @@
     "data_quality_flags": [],
     "group_capacity": 5,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "ithacarents:4541": {
     "id": "ithacarents:4541",
@@ -5792,7 +5792,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "Collegetown"
   },
   "ithacarents:4542": {
     "id": "ithacarents:4542",
@@ -5860,7 +5860,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "Collegetown"
   },
   "ithacarents:4543": {
     "id": "ithacarents:4543",
@@ -5923,7 +5923,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "Collegetown"
   },
   "ithacarents:4545": {
     "id": "ithacarents:4545",
@@ -5983,7 +5983,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "West Campus"
   },
   "ithacarents:4548": {
     "id": "ithacarents:4548",
@@ -6049,7 +6049,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "Collegetown"
   },
   "ithacarents:4549": {
     "id": "ithacarents:4549",
@@ -6114,7 +6114,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "ithacarents:4553": {
     "id": "ithacarents:4553",
@@ -6182,7 +6182,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "Collegetown"
   },
   "ithacarents:4558": {
     "id": "ithacarents:4558",
@@ -6282,7 +6282,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": true,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:f131099f-6e81-4dc0-aff0-0c29b13644a5": {
     "id": "modernliving:f131099f-6e81-4dc0-aff0-0c29b13644a5",
@@ -6353,7 +6353,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:be9f452d-0fbc-4dd6-80f7-c926760b7342": {
     "id": "modernliving:be9f452d-0fbc-4dd6-80f7-c926760b7342",
@@ -6423,7 +6423,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "South Campus"
   },
   "modernliving:6edd098d-d5eb-4992-b484-ff7ae8944257": {
     "id": "modernliving:6edd098d-d5eb-4992-b484-ff7ae8944257",
@@ -6493,7 +6493,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "South Campus"
   },
   "modernliving:2a9a6780-f316-43ca-86ef-21238cf5fb5a": {
     "id": "modernliving:2a9a6780-f316-43ca-86ef-21238cf5fb5a",
@@ -6562,7 +6562,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:3b588469-7a01-42db-8ac1-9b489c601a61": {
     "id": "modernliving:3b588469-7a01-42db-8ac1-9b489c601a61",
@@ -6640,7 +6640,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "modernliving:c7a00435-6a9e-4060-b9db-33c1824f5bd6": {
     "id": "modernliving:c7a00435-6a9e-4060-b9db-33c1824f5bd6",
@@ -6707,7 +6707,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "modernliving:4b179bee-e5d1-4e8d-a120-645aae8572cf": {
     "id": "modernliving:4b179bee-e5d1-4e8d-a120-645aae8572cf",
@@ -6780,7 +6780,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "modernliving:64915fa1-85e4-4073-b7af-477e335f8e66": {
     "id": "modernliving:64915fa1-85e4-4073-b7af-477e335f8e66",
@@ -6849,7 +6849,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "South Campus"
   },
   "modernliving:bbf20bff-d643-486f-b43c-a63a0cfb2cd2": {
     "id": "modernliving:bbf20bff-d643-486f-b43c-a63a0cfb2cd2",
@@ -6919,7 +6919,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:38496112-a72e-44cb-b72b-036b9bfd0c30": {
     "id": "modernliving:38496112-a72e-44cb-b72b-036b9bfd0c30",
@@ -6995,7 +6995,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "modernliving:98bd82cd-d196-4109-86fe-279d742a1956": {
     "id": "modernliving:98bd82cd-d196-4109-86fe-279d742a1956",
@@ -7062,7 +7062,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:5bee06da-7c8a-457f-8230-79b9605365f3": {
     "id": "modernliving:5bee06da-7c8a-457f-8230-79b9605365f3",
@@ -7131,7 +7131,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "South Campus"
   },
   "modernliving:713ce008-79b9-46e2-b8d0-0164f58ba627": {
     "id": "modernliving:713ce008-79b9-46e2-b8d0-0164f58ba627",
@@ -7203,7 +7203,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "South Campus"
   },
   "modernliving:864fd8f6-4424-452c-8f9e-8f0380fc9550": {
     "id": "modernliving:864fd8f6-4424-452c-8f9e-8f0380fc9550",
@@ -7270,7 +7270,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "modernliving:2bc2cd1b-d5b5-4258-9f66-8da770d26038": {
     "id": "modernliving:2bc2cd1b-d5b5-4258-9f66-8da770d26038",
@@ -7338,7 +7338,7 @@
     "data_quality_flags": [],
     "group_capacity": 5,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "modernliving:4e70aff1-7efc-4ab8-b9ba-788eb45cfb53": {
     "id": "modernliving:4e70aff1-7efc-4ab8-b9ba-788eb45cfb53",
@@ -7412,7 +7412,7 @@
     "data_quality_flags": [],
     "group_capacity": 6,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "modernliving:3d5add6f-feca-45b4-932b-fd130fd20748": {
     "id": "modernliving:3d5add6f-feca-45b4-932b-fd130fd20748",
@@ -7480,7 +7480,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "South Campus"
   },
   "modernliving:e5bc2012-937e-4c13-ba41-1985f1fce0d7": {
     "id": "modernliving:e5bc2012-937e-4c13-ba41-1985f1fce0d7",
@@ -7549,7 +7549,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "South Campus"
   },
   "modernliving:ecabfbdc-3485-4310-9cee-54ab7452f3ef": {
     "id": "modernliving:ecabfbdc-3485-4310-9cee-54ab7452f3ef",
@@ -7616,7 +7616,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "South Campus"
   },
   "modernliving:76414ff3-d9c5-4e08-8975-06e2b835aab3": {
     "id": "modernliving:76414ff3-d9c5-4e08-8975-06e2b835aab3",
@@ -7682,7 +7682,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "South Campus"
   },
   "modernliving:b5c3fabc-b70b-4fe0-a478-33ea0b7ab37a": {
     "id": "modernliving:b5c3fabc-b70b-4fe0-a478-33ea0b7ab37a",
@@ -7750,7 +7750,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "South Campus"
   },
   "modernliving:e95a0a5b-9ef8-49cf-8f04-2e0599b616fe": {
     "id": "modernliving:e95a0a5b-9ef8-49cf-8f04-2e0599b616fe",
@@ -7821,7 +7821,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:32ce7c7d-d4be-48a0-b230-f1462de28af5": {
     "id": "modernliving:32ce7c7d-d4be-48a0-b230-f1462de28af5",
@@ -7902,7 +7902,7 @@
     ],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "South Campus"
   },
   "modernliving:6f254b4a-804c-44d0-97e1-abf21737810f": {
     "id": "modernliving:6f254b4a-804c-44d0-97e1-abf21737810f",
@@ -7979,7 +7979,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "South Campus"
   },
   "modernliving:d380e7dc-7e1f-421e-9280-75bf39dd5dad": {
     "id": "modernliving:d380e7dc-7e1f-421e-9280-75bf39dd5dad",
@@ -8056,7 +8056,7 @@
     ],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "South Campus"
   },
   "modernliving:e5fb6925-3b0e-4acf-863d-09a38502eec7": {
     "id": "modernliving:e5fb6925-3b0e-4acf-863d-09a38502eec7",
@@ -8131,7 +8131,7 @@
     ],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "South Campus"
   },
   "modernliving:f347f607-d1d5-4e1b-b813-056bc41f82af": {
     "id": "modernliving:f347f607-d1d5-4e1b-b813-056bc41f82af",
@@ -8202,7 +8202,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:803a4777-1535-4356-a2bd-526c74638582": {
     "id": "modernliving:803a4777-1535-4356-a2bd-526c74638582",
@@ -8271,7 +8271,7 @@
     ],
     "group_capacity": 6,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:29c0df05-60fd-44b5-b7aa-bdfb76f37657": {
     "id": "modernliving:29c0df05-60fd-44b5-b7aa-bdfb76f37657",
@@ -8340,7 +8340,7 @@
     "data_quality_flags": [],
     "group_capacity": 5,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:14b4d699-be5e-428e-8262-78486ff115be": {
     "id": "modernliving:14b4d699-be5e-428e-8262-78486ff115be",
@@ -8416,7 +8416,7 @@
     "data_quality_flags": [],
     "group_capacity": 8,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:e07ae4ca-4c41-4187-a4a5-c7d0c3c67fef": {
     "id": "modernliving:e07ae4ca-4c41-4187-a4a5-c7d0c3c67fef",
@@ -8485,7 +8485,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "South Campus"
   },
   "modernliving:a35684d0-7054-426a-be06-fe66b84bd9a3": {
     "id": "modernliving:a35684d0-7054-426a-be06-fe66b84bd9a3",
@@ -8561,7 +8561,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:f390dadd-1429-4088-abf8-0bada511935f": {
     "id": "modernliving:f390dadd-1429-4088-abf8-0bada511935f",
@@ -8637,7 +8637,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:3fa3fa2b-65c5-4f81-a812-a24997959d81": {
     "id": "modernliving:3fa3fa2b-65c5-4f81-a812-a24997959d81",
@@ -8705,7 +8705,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "South Campus"
   },
   "modernliving:e76238dd-bb00-45a4-8d88-ff862ee13411": {
     "id": "modernliving:e76238dd-bb00-45a4-8d88-ff862ee13411",
@@ -8781,7 +8781,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:52afc453-0052-4d36-b435-3fbd30854762": {
     "id": "modernliving:52afc453-0052-4d36-b435-3fbd30854762",
@@ -8849,7 +8849,7 @@
     "data_quality_flags": [],
     "group_capacity": 5,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:f6890695-584e-474b-8964-252a3ad5a256": {
     "id": "modernliving:f6890695-584e-474b-8964-252a3ad5a256",
@@ -8927,7 +8927,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:93daa4bc-9c37-4d6b-b34a-7b53ca1ed2db": {
     "id": "modernliving:93daa4bc-9c37-4d6b-b34a-7b53ca1ed2db",
@@ -9003,7 +9003,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:3460809a-734f-4e4d-aef2-f5447dbeb6ce": {
     "id": "modernliving:3460809a-734f-4e4d-aef2-f5447dbeb6ce",
@@ -9079,7 +9079,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:58ff5b79-4c92-4874-ac4e-03b4f2f2026b": {
     "id": "modernliving:58ff5b79-4c92-4874-ac4e-03b4f2f2026b",
@@ -9155,7 +9155,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:0858e681-e480-4717-9481-973644acd3cf": {
     "id": "modernliving:0858e681-e480-4717-9481-973644acd3cf",
@@ -9223,7 +9223,7 @@
     ],
     "group_capacity": 14,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:df3b98a6-deee-4312-9572-c4dd40b2e21b": {
     "id": "modernliving:df3b98a6-deee-4312-9572-c4dd40b2e21b",
@@ -9297,7 +9297,7 @@
     ],
     "group_capacity": 18,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:6a98f992-4331-420e-86aa-0aaaa2acfbad": {
     "id": "modernliving:6a98f992-4331-420e-86aa-0aaaa2acfbad",
@@ -9384,7 +9384,7 @@
     ],
     "group_capacity": 11,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "modernliving:b499943e-8231-4751-9f22-466e748b098d": {
     "id": "modernliving:b499943e-8231-4751-9f22-466e748b098d",
@@ -9455,7 +9455,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:71f1497c-0def-4e8f-8d4c-c7ecb9e800b7": {
     "id": "modernliving:71f1497c-0def-4e8f-8d4c-c7ecb9e800b7",
@@ -9540,7 +9540,7 @@
     ],
     "group_capacity": 13,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:b4a868d2-73d8-438d-a2e0-48a9a10ea701": {
     "id": "modernliving:b4a868d2-73d8-438d-a2e0-48a9a10ea701",
@@ -9619,7 +9619,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:6eea1f81-956d-472f-b9f7-581ac3588463": {
     "id": "modernliving:6eea1f81-956d-472f-b9f7-581ac3588463",
@@ -9689,7 +9689,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:d346f26e-361f-4803-bf51-ed7b3f81e633": {
     "id": "modernliving:d346f26e-361f-4803-bf51-ed7b3f81e633",
@@ -9772,7 +9772,7 @@
     ],
     "group_capacity": 8,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:ef524748-b070-4133-b655-9462496cb356": {
     "id": "modernliving:ef524748-b070-4133-b655-9462496cb356",
@@ -9841,7 +9841,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:84c7fb23-9b16-42ee-8eb3-ed2ff7745ff6": {
     "id": "modernliving:84c7fb23-9b16-42ee-8eb3-ed2ff7745ff6",
@@ -9913,7 +9913,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:d90ebc24-1fab-4237-aa57-63b975fd16c5": {
     "id": "modernliving:d90ebc24-1fab-4237-aa57-63b975fd16c5",
@@ -9984,7 +9984,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:b2640914-1af5-42f5-adef-c8e167c8abf2": {
     "id": "modernliving:b2640914-1af5-42f5-adef-c8e167c8abf2",
@@ -10054,7 +10054,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:49a80034-bd2e-4361-9c00-5d4fc4825743": {
     "id": "modernliving:49a80034-bd2e-4361-9c00-5d4fc4825743",
@@ -10137,7 +10137,7 @@
     "data_quality_flags": [],
     "group_capacity": 5,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:6e32e921-9d5d-449c-bb55-ff6c9334bbf3": {
     "id": "modernliving:6e32e921-9d5d-449c-bb55-ff6c9334bbf3",
@@ -10219,7 +10219,7 @@
     "data_quality_flags": [],
     "group_capacity": 9,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:da625a5f-ad9e-4265-afc3-ddc6e4958769": {
     "id": "modernliving:da625a5f-ad9e-4265-afc3-ddc6e4958769",
@@ -10301,7 +10301,7 @@
     "data_quality_flags": [],
     "group_capacity": 5,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:e7572be8-2aec-44c7-88e6-f379d7660b53": {
     "id": "modernliving:e7572be8-2aec-44c7-88e6-f379d7660b53",
@@ -10371,7 +10371,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:99143a16-9d26-44d9-8f52-bab753e6989c": {
     "id": "modernliving:99143a16-9d26-44d9-8f52-bab753e6989c",
@@ -10442,7 +10442,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:cf31138e-d130-4e1e-ba36-516bd65efb2f": {
     "id": "modernliving:cf31138e-d130-4e1e-ba36-516bd65efb2f",
@@ -10513,7 +10513,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:d7965a18-ca4f-4caa-ae73-66bfb5b4457b": {
     "id": "modernliving:d7965a18-ca4f-4caa-ae73-66bfb5b4457b",
@@ -10583,7 +10583,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:84919c2f-6348-472b-a71c-4a63ccc7bdae": {
     "id": "modernliving:84919c2f-6348-472b-a71c-4a63ccc7bdae",
@@ -10649,7 +10649,7 @@
     ],
     "group_capacity": 8,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:d1c16e8d-eceb-47c7-aa8a-966a0ee7fdb1": {
     "id": "modernliving:d1c16e8d-eceb-47c7-aa8a-966a0ee7fdb1",
@@ -10730,7 +10730,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:2e35b36f-2318-46f7-8c3e-5dcebd30d309": {
     "id": "modernliving:2e35b36f-2318-46f7-8c3e-5dcebd30d309",
@@ -10813,7 +10813,7 @@
     "data_quality_flags": [],
     "group_capacity": 9,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:b15625c2-c32a-45ab-9e47-f6d767fd1f68": {
     "id": "modernliving:b15625c2-c32a-45ab-9e47-f6d767fd1f68",
@@ -10882,7 +10882,7 @@
     ],
     "group_capacity": 10,
     "price_basis_guessed": false,
-    "area": null
+    "area": "South Campus"
   },
   "modernliving:c995c6b3-c09e-467d-992f-2c9982e5fc1c": {
     "id": "modernliving:c995c6b3-c09e-467d-992f-2c9982e5fc1c",
@@ -10956,7 +10956,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:749dade0-c1b6-4f66-ae83-a789f5df51b0": {
     "id": "modernliving:749dade0-c1b6-4f66-ae83-a789f5df51b0",
@@ -11025,7 +11025,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "modernliving:31ff87d2-4dbd-4a2d-9862-78d0a31fdb13": {
     "id": "modernliving:31ff87d2-4dbd-4a2d-9862-78d0a31fdb13",
@@ -11095,7 +11095,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "modernliving:e70bb227-e894-4b58-9fc2-eba2de9d7190": {
     "id": "modernliving:e70bb227-e894-4b58-9fc2-eba2de9d7190",
@@ -11165,7 +11165,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "South Campus"
   },
   "modernliving:1e06ea49-ccc5-49aa-8b17-340952c93791": {
     "id": "modernliving:1e06ea49-ccc5-49aa-8b17-340952c93791",
@@ -11229,7 +11229,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:c7e57c37-3d0a-42d7-be1a-40d7bee721a1": {
     "id": "modernliving:c7e57c37-3d0a-42d7-be1a-40d7bee721a1",
@@ -11303,7 +11303,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:f2c0f9ef-1bfd-4b17-834a-7f535aca0481": {
     "id": "modernliving:f2c0f9ef-1bfd-4b17-834a-7f535aca0481",
@@ -11370,7 +11370,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:14fba717-ad3f-40e8-8fc4-9e4389810082": {
     "id": "modernliving:14fba717-ad3f-40e8-8fc4-9e4389810082",
@@ -11442,7 +11442,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:bbea3316-ec42-48d7-8d9a-e3a90b2f1667": {
     "id": "modernliving:bbea3316-ec42-48d7-8d9a-e3a90b2f1667",
@@ -11514,7 +11514,7 @@
     "data_quality_flags": [],
     "group_capacity": 5,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:849ae353-7154-46e0-8b4e-2fa6a0adf951": {
     "id": "modernliving:849ae353-7154-46e0-8b4e-2fa6a0adf951",
@@ -11584,7 +11584,7 @@
     ],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "modernliving:47f1524f-db29-43c7-8d05-347917cad2f9": {
     "id": "modernliving:47f1524f-db29-43c7-8d05-347917cad2f9",
@@ -11650,7 +11650,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "South Campus"
   },
   "modernliving:2d983373-e94e-492c-bab3-c5fc4e44c697": {
     "id": "modernliving:2d983373-e94e-492c-bab3-c5fc4e44c697",
@@ -11719,7 +11719,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "modernliving:b200f23d-abf1-4a10-b8e9-337154482d76": {
     "id": "modernliving:b200f23d-abf1-4a10-b8e9-337154482d76",
@@ -11785,7 +11785,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "South Campus"
   },
   "modernliving:0c6c6ce3-9397-468c-a9c6-1b27fca0e3e2": {
     "id": "modernliving:0c6c6ce3-9397-468c-a9c6-1b27fca0e3e2",
@@ -11861,7 +11861,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:d5e6e8b2-4b83-41e4-9545-dcfb03924798": {
     "id": "modernliving:d5e6e8b2-4b83-41e4-9545-dcfb03924798",
@@ -11931,7 +11931,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:71276a73-4d71-4ed5-9068-d7053b84a5b0": {
     "id": "modernliving:71276a73-4d71-4ed5-9068-d7053b84a5b0",
@@ -12001,7 +12001,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:7073bed4-86e0-4d8a-8e2b-a5aac73da4d3": {
     "id": "modernliving:7073bed4-86e0-4d8a-8e2b-a5aac73da4d3",
@@ -12071,7 +12071,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:5bc91751-c60a-4fd7-bce8-10602d43015d": {
     "id": "modernliving:5bc91751-c60a-4fd7-bce8-10602d43015d",
@@ -12136,7 +12136,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:878972b3-6f90-4723-bd3c-4d87147843eb": {
     "id": "modernliving:878972b3-6f90-4723-bd3c-4d87147843eb",
@@ -12201,7 +12201,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "modernliving:36c67ea6-3cf8-4d94-9aad-2cda796be30e": {
     "id": "modernliving:36c67ea6-3cf8-4d94-9aad-2cda796be30e",
@@ -12275,7 +12275,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:bf887fda-54a6-4c3f-bce0-4a85d629bfd6": {
     "id": "modernliving:bf887fda-54a6-4c3f-bce0-4a85d629bfd6",
@@ -12344,7 +12344,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "modernliving:816c1a24-7dfa-4f0b-9b03-f8b2368c0533": {
     "id": "modernliving:816c1a24-7dfa-4f0b-9b03-f8b2368c0533",
@@ -12410,7 +12410,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "modernliving:21a3e443-0017-4c9b-bf85-5fc4164e1daf": {
     "id": "modernliving:21a3e443-0017-4c9b-bf85-5fc4164e1daf",
@@ -12479,7 +12479,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "modernliving:8805c787-0b15-4837-96a8-e04c64fde37e": {
     "id": "modernliving:8805c787-0b15-4837-96a8-e04c64fde37e",
@@ -12544,7 +12544,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "modernliving:be736a5a-2ab5-4682-a451-002c57f6d064": {
     "id": "modernliving:be736a5a-2ab5-4682-a451-002c57f6d064",
@@ -12625,7 +12625,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:7f722007-fad6-4be1-9e97-270767513030": {
     "id": "modernliving:7f722007-fad6-4be1-9e97-270767513030",
@@ -12694,7 +12694,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:6ee79522-f9c0-46e2-a619-48b2e6a6ad79": {
     "id": "modernliving:6ee79522-f9c0-46e2-a619-48b2e6a6ad79",
@@ -12752,7 +12752,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:e736cd52-3166-4c40-8853-27c161ec059f": {
     "id": "modernliving:e736cd52-3166-4c40-8853-27c161ec059f",
@@ -12822,7 +12822,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:3fac4813-4299-400f-821f-b9a965e78be7": {
     "id": "modernliving:3fac4813-4299-400f-821f-b9a965e78be7",
@@ -12886,7 +12886,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:a111637b-39d4-4adf-b885-0d8566ccf0f7": {
     "id": "modernliving:a111637b-39d4-4adf-b885-0d8566ccf0f7",
@@ -12950,7 +12950,7 @@
     "data_quality_flags": [],
     "group_capacity": 5,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:dcb3367c-4597-4fb6-a243-52d596d5c15f": {
     "id": "modernliving:dcb3367c-4597-4fb6-a243-52d596d5c15f",
@@ -13014,7 +13014,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:e54e6d92-b1cd-4160-869d-060de45de042": {
     "id": "modernliving:e54e6d92-b1cd-4160-869d-060de45de042",
@@ -13078,7 +13078,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:615b343e-626e-4b85-9a2e-5959b943e4c8": {
     "id": "modernliving:615b343e-626e-4b85-9a2e-5959b943e4c8",
@@ -13152,7 +13152,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:eb25d95e-9c0d-42e8-babf-cfbf234d049c": {
     "id": "modernliving:eb25d95e-9c0d-42e8-babf-cfbf234d049c",
@@ -13225,7 +13225,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:bc8ff2ba-1497-4cdb-9eed-805b108b6a78": {
     "id": "modernliving:bc8ff2ba-1497-4cdb-9eed-805b108b6a78",
@@ -13298,7 +13298,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:e862ef6e-6b9a-41c6-960e-3452d6e5d9cf": {
     "id": "modernliving:e862ef6e-6b9a-41c6-960e-3452d6e5d9cf",
@@ -13362,7 +13362,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:69b8b4d1-1021-47be-a18d-bd350864ac2c": {
     "id": "modernliving:69b8b4d1-1021-47be-a18d-bd350864ac2c",
@@ -13426,7 +13426,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:7257098c-8ba1-41b5-926f-115bdade0b57": {
     "id": "modernliving:7257098c-8ba1-41b5-926f-115bdade0b57",
@@ -13490,7 +13490,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:767aa568-2df9-422b-b6b0-339d01fa1feb": {
     "id": "modernliving:767aa568-2df9-422b-b6b0-339d01fa1feb",
@@ -13554,7 +13554,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:95f24136-a385-4d9b-a104-95261c1d771d": {
     "id": "modernliving:95f24136-a385-4d9b-a104-95261c1d771d",
@@ -13618,7 +13618,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:045ca765-94c0-408a-8536-f78985b67aea": {
     "id": "modernliving:045ca765-94c0-408a-8536-f78985b67aea",
@@ -13682,7 +13682,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:92bc14f8-3eb1-4544-b4ea-0f7c11ae7738": {
     "id": "modernliving:92bc14f8-3eb1-4544-b4ea-0f7c11ae7738",
@@ -13746,7 +13746,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:a916e687-a42a-480a-be60-972301497ba5": {
     "id": "modernliving:a916e687-a42a-480a-be60-972301497ba5",
@@ -13810,7 +13810,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:b4d330e0-fed7-4c3e-b831-55f8fe75c45f": {
     "id": "modernliving:b4d330e0-fed7-4c3e-b831-55f8fe75c45f",
@@ -13878,7 +13878,7 @@
     ],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:53ec1e79-a83a-4db6-a2c2-57d50e436f8a": {
     "id": "modernliving:53ec1e79-a83a-4db6-a2c2-57d50e436f8a",
@@ -13945,7 +13945,7 @@
     ],
     "group_capacity": 16,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:dfa28d27-f069-4e76-a826-2ad942829965": {
     "id": "modernliving:dfa28d27-f069-4e76-a826-2ad942829965",
@@ -14013,7 +14013,7 @@
     ],
     "group_capacity": 12,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:260fa738-5ac7-404e-82b3-f6fe0036be85": {
     "id": "modernliving:260fa738-5ac7-404e-82b3-f6fe0036be85",
@@ -14095,7 +14095,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:6373df30-9040-4218-ad04-bf64f47e03b6": {
     "id": "modernliving:6373df30-9040-4218-ad04-bf64f47e03b6",
@@ -14172,7 +14172,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:d2f47ae1-2d22-403c-abfc-c1dd405183d4": {
     "id": "modernliving:d2f47ae1-2d22-403c-abfc-c1dd405183d4",
@@ -14251,7 +14251,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:0533cb40-47de-4dd3-a1c8-77e73b65bc3d": {
     "id": "modernliving:0533cb40-47de-4dd3-a1c8-77e73b65bc3d",
@@ -14331,7 +14331,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:fb6f4e70-49e6-4441-aad1-dad20443c8f6": {
     "id": "modernliving:fb6f4e70-49e6-4441-aad1-dad20443c8f6",
@@ -14411,7 +14411,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:4c7bac6a-1171-4298-aded-af4a165dbbb5": {
     "id": "modernliving:4c7bac6a-1171-4298-aded-af4a165dbbb5",
@@ -14482,7 +14482,7 @@
     "data_quality_flags": [],
     "group_capacity": 6,
     "price_basis_guessed": false,
-    "area": null
+    "area": "North Campus"
   },
   "modernliving:b3374810-0811-4fd0-a7c8-f80eb86417f7": {
     "id": "modernliving:b3374810-0811-4fd0-a7c8-f80eb86417f7",
@@ -14560,7 +14560,7 @@
     "data_quality_flags": [],
     "group_capacity": 5,
     "price_basis_guessed": false,
-    "area": null
+    "area": "North Campus"
   },
   "modernliving:c4fcec80-4804-4d40-a565-dd658196b0d7": {
     "id": "modernliving:c4fcec80-4804-4d40-a565-dd658196b0d7",
@@ -14631,7 +14631,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "North Campus"
   },
   "modernliving:ce284311-1f70-423d-805a-a576c00d978b": {
     "id": "modernliving:ce284311-1f70-423d-805a-a576c00d978b",
@@ -14706,7 +14706,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:4fb5eaa1-56a4-4a7e-863f-c5c0e77b004e": {
     "id": "modernliving:4fb5eaa1-56a4-4a7e-863f-c5c0e77b004e",
@@ -14764,7 +14764,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "South Campus"
   },
   "modernliving:41d9bd0d-fa2a-43c6-b6e4-25bc49e2221d": {
     "id": "modernliving:41d9bd0d-fa2a-43c6-b6e4-25bc49e2221d",
@@ -14827,7 +14827,7 @@
     ],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "modernliving:b38750b6-e9c9-4f44-8d58-7f22d585a65a": {
     "id": "modernliving:b38750b6-e9c9-4f44-8d58-7f22d585a65a",
@@ -14890,7 +14890,7 @@
     ],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "modernliving:f1822159-3e5e-4782-937d-fccba417941f": {
     "id": "modernliving:f1822159-3e5e-4782-937d-fccba417941f",
@@ -14953,7 +14953,7 @@
     ],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "modernliving:54bdb3ef-d31f-4157-97ec-735855436106": {
     "id": "modernliving:54bdb3ef-d31f-4157-97ec-735855436106",
@@ -15021,7 +15021,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "modernliving:d6802d95-a9a1-408d-8d68-4028c4954203": {
     "id": "modernliving:d6802d95-a9a1-408d-8d68-4028c4954203",
@@ -15096,7 +15096,7 @@
     ],
     "group_capacity": 19,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:0d4a818b-1f21-4b97-addd-e8dde5c3aff7": {
     "id": "modernliving:0d4a818b-1f21-4b97-addd-e8dde5c3aff7",
@@ -15180,7 +15180,7 @@
     "data_quality_flags": [],
     "group_capacity": 5,
     "price_basis_guessed": false,
-    "area": null
+    "area": "North Campus"
   },
   "modernliving:7ebc44ee-a917-46b2-a2e6-2a1736aa2013": {
     "id": "modernliving:7ebc44ee-a917-46b2-a2e6-2a1736aa2013",
@@ -15247,7 +15247,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:e7a8fbb3-d5a1-4aef-8f84-0431cf97adb4": {
     "id": "modernliving:e7a8fbb3-d5a1-4aef-8f84-0431cf97adb4",
@@ -15314,7 +15314,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:b796c5c0-f9c9-4388-bbb7-f62e2d2c4058": {
     "id": "modernliving:b796c5c0-f9c9-4388-bbb7-f62e2d2c4058",
@@ -15387,7 +15387,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:afc3f472-22cc-4f3d-96ba-e92d5eaf74c5": {
     "id": "modernliving:afc3f472-22cc-4f3d-96ba-e92d5eaf74c5",
@@ -15456,7 +15456,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:b30644b0-4cf4-439a-9b63-675b346845a3": {
     "id": "modernliving:b30644b0-4cf4-439a-9b63-675b346845a3",
@@ -15523,7 +15523,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:6c2422bb-9d44-4d13-81e5-3c587441aaa5": {
     "id": "modernliving:6c2422bb-9d44-4d13-81e5-3c587441aaa5",
@@ -15592,7 +15592,7 @@
     ],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:fe81cbe4-bcac-4d2d-ad3c-ccfd21474246": {
     "id": "modernliving:fe81cbe4-bcac-4d2d-ad3c-ccfd21474246",
@@ -15673,7 +15673,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:377148a9-0b1c-408e-8bc5-4646a49492f2": {
     "id": "modernliving:377148a9-0b1c-408e-8bc5-4646a49492f2",
@@ -15743,7 +15743,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:64e7563d-7760-4b69-ace2-fd20cae3aa4e": {
     "id": "modernliving:64e7563d-7760-4b69-ace2-fd20cae3aa4e",
@@ -15821,7 +15821,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:471e0d9b-0e09-4ab8-aeb5-a1358d78d4a2": {
     "id": "modernliving:471e0d9b-0e09-4ab8-aeb5-a1358d78d4a2",
@@ -15899,7 +15899,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:07360433-9fcc-4601-b5ba-af54ca93be7a": {
     "id": "modernliving:07360433-9fcc-4601-b5ba-af54ca93be7a",
@@ -15977,7 +15977,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:ee0ba9ed-6397-4307-b351-4852fcdb6666": {
     "id": "modernliving:ee0ba9ed-6397-4307-b351-4852fcdb6666",
@@ -16055,7 +16055,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:fe0f8106-1dc9-4a21-aa60-3e85dfab47b2": {
     "id": "modernliving:fe0f8106-1dc9-4a21-aa60-3e85dfab47b2",
@@ -16122,7 +16122,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:967212ba-c749-4f3e-83b9-6ebc9218cc60": {
     "id": "modernliving:967212ba-c749-4f3e-83b9-6ebc9218cc60",
@@ -16199,7 +16199,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:fa661c77-fdd0-4f55-a3f9-972476329ff2": {
     "id": "modernliving:fa661c77-fdd0-4f55-a3f9-972476329ff2",
@@ -16279,7 +16279,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:0cae9f7e-6ec2-49b3-9495-9188494a5f95": {
     "id": "modernliving:0cae9f7e-6ec2-49b3-9495-9188494a5f95",
@@ -16359,7 +16359,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:1a45db70-539c-48a6-adbb-56b14b4d7cc1": {
     "id": "modernliving:1a45db70-539c-48a6-adbb-56b14b4d7cc1",
@@ -16426,7 +16426,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:20ea0873-e7bb-4a64-8ed7-b2fb3109d638": {
     "id": "modernliving:20ea0873-e7bb-4a64-8ed7-b2fb3109d638",
@@ -16505,7 +16505,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:c66faf62-4ba7-4b0b-a8d4-036534f30e56": {
     "id": "modernliving:c66faf62-4ba7-4b0b-a8d4-036534f30e56",
@@ -16576,7 +16576,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:098af994-6425-4ff5-b01b-b7c29640aaa0": {
     "id": "modernliving:098af994-6425-4ff5-b01b-b7c29640aaa0",
@@ -16654,7 +16654,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:75f399f8-7e21-4940-9887-f86f9e29d9ab": {
     "id": "modernliving:75f399f8-7e21-4940-9887-f86f9e29d9ab",
@@ -16731,7 +16731,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:e305cb49-f3fb-4c72-8ce7-410b47e747b2": {
     "id": "modernliving:e305cb49-f3fb-4c72-8ce7-410b47e747b2",
@@ -16808,7 +16808,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:e5373b99-4f15-4746-b802-6d9d334da80d": {
     "id": "modernliving:e5373b99-4f15-4746-b802-6d9d334da80d",
@@ -16883,7 +16883,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:aca64e59-b249-4de4-a2e1-fc1ef60bdabf": {
     "id": "modernliving:aca64e59-b249-4de4-a2e1-fc1ef60bdabf",
@@ -16958,7 +16958,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:5cce6171-29dd-4b75-87db-cfa3c9f10e0d": {
     "id": "modernliving:5cce6171-29dd-4b75-87db-cfa3c9f10e0d",
@@ -17030,7 +17030,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:35e8eeba-fbcc-42e3-9338-974085e55576": {
     "id": "modernliving:35e8eeba-fbcc-42e3-9338-974085e55576",
@@ -17099,7 +17099,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:caf38507-57e3-4fb0-a28a-db2d078b731b": {
     "id": "modernliving:caf38507-57e3-4fb0-a28a-db2d078b731b",
@@ -17175,7 +17175,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:7cdac888-b506-4387-a792-6ce7f08aae49": {
     "id": "modernliving:7cdac888-b506-4387-a792-6ce7f08aae49",
@@ -17253,7 +17253,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:8398e0a1-7e92-435f-b81b-7363f4014716": {
     "id": "modernliving:8398e0a1-7e92-435f-b81b-7363f4014716",
@@ -17334,7 +17334,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:94f5d632-c065-44c1-822d-aada614bb2e3": {
     "id": "modernliving:94f5d632-c065-44c1-822d-aada614bb2e3",
@@ -17401,7 +17401,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:3a2bdf19-8e1f-4447-ae03-c10cf5f95780": {
     "id": "modernliving:3a2bdf19-8e1f-4447-ae03-c10cf5f95780",
@@ -17476,7 +17476,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:aa378846-bc4d-4599-a5d3-62ca09c8fecf": {
     "id": "modernliving:aa378846-bc4d-4599-a5d3-62ca09c8fecf",
@@ -17551,7 +17551,7 @@
     ],
     "group_capacity": 9,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:d8dfb834-ecd9-4076-bd82-c4482cdb1aa0": {
     "id": "modernliving:d8dfb834-ecd9-4076-bd82-c4482cdb1aa0",
@@ -17620,7 +17620,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:a03d7d9b-5f6e-44ae-ad0a-1b133136d1a6": {
     "id": "modernliving:a03d7d9b-5f6e-44ae-ad0a-1b133136d1a6",
@@ -17695,7 +17695,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:3d80016c-db3b-498b-9554-7f14087f7005": {
     "id": "modernliving:3d80016c-db3b-498b-9554-7f14087f7005",
@@ -17765,7 +17765,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:667d6785-d54a-4c64-9d6f-9b63c78ed29b": {
     "id": "modernliving:667d6785-d54a-4c64-9d6f-9b63c78ed29b",
@@ -17834,7 +17834,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:8dfcd124-ba0c-4f69-ac1f-20366a5701c8": {
     "id": "modernliving:8dfcd124-ba0c-4f69-ac1f-20366a5701c8",
@@ -17908,7 +17908,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:97a60528-ed47-4f87-ba8f-5081abde97f7": {
     "id": "modernliving:97a60528-ed47-4f87-ba8f-5081abde97f7",
@@ -17977,7 +17977,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:0e4377f3-4f8a-4694-9e5f-d5455039a815": {
     "id": "modernliving:0e4377f3-4f8a-4694-9e5f-d5455039a815",
@@ -18046,7 +18046,7 @@
     ],
     "group_capacity": 14,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:0d20a6fc-8d6b-4729-92c7-5f88a8933330": {
     "id": "modernliving:0d20a6fc-8d6b-4729-92c7-5f88a8933330",
@@ -18115,7 +18115,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "modernliving:4d2cdb37-ac14-49b9-b87b-f4f2791717ba": {
     "id": "modernliving:4d2cdb37-ac14-49b9-b87b-f4f2791717ba",
@@ -18187,7 +18187,7 @@
     ],
     "group_capacity": 6,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:9a8953d3-f96a-4229-bf92-7805921345de": {
     "id": "modernliving:9a8953d3-f96a-4229-bf92-7805921345de",
@@ -18251,7 +18251,7 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:bed4b812-a4d7-40d6-89b2-b118c747578c": {
     "id": "modernliving:bed4b812-a4d7-40d6-89b2-b118c747578c",
@@ -18318,7 +18318,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:075b9720-e927-42b7-9deb-63d2b90c1a66": {
     "id": "modernliving:075b9720-e927-42b7-9deb-63d2b90c1a66",
@@ -18385,7 +18385,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:c4ee5250-4583-4112-94cf-e2f708f7bab7": {
     "id": "modernliving:c4ee5250-4583-4112-94cf-e2f708f7bab7",
@@ -18452,7 +18452,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:8e19cfa0-48f4-405e-88d9-4f651029d4a3": {
     "id": "modernliving:8e19cfa0-48f4-405e-88d9-4f651029d4a3",
@@ -18519,7 +18519,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:7afc0a5d-5f96-4585-bdea-5b65565e5dee": {
     "id": "modernliving:7afc0a5d-5f96-4585-bdea-5b65565e5dee",
@@ -18586,7 +18586,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:6ff53228-f3e1-4cb5-80fe-bae72e1a14bb": {
     "id": "modernliving:6ff53228-f3e1-4cb5-80fe-bae72e1a14bb",
@@ -18653,7 +18653,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:6c7ef62e-a2aa-4959-87ec-3d0e771c1f5e": {
     "id": "modernliving:6c7ef62e-a2aa-4959-87ec-3d0e771c1f5e",
@@ -18720,7 +18720,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:f8d8f034-d339-4826-b4ed-eb04db5826fb": {
     "id": "modernliving:f8d8f034-d339-4826-b4ed-eb04db5826fb",
@@ -18787,7 +18787,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:6591260a-1c74-48e8-bb83-cc0795f09658": {
     "id": "modernliving:6591260a-1c74-48e8-bb83-cc0795f09658",
@@ -18854,7 +18854,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:65d44451-7009-4902-a9e8-c1866bbcf8e3": {
     "id": "modernliving:65d44451-7009-4902-a9e8-c1866bbcf8e3",
@@ -18921,7 +18921,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:b9fbfaf2-14b5-43ff-af94-92a7da04d59f": {
     "id": "modernliving:b9fbfaf2-14b5-43ff-af94-92a7da04d59f",
@@ -18988,7 +18988,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:94747777-69b9-4cad-bb2a-3fd13c5bd844": {
     "id": "modernliving:94747777-69b9-4cad-bb2a-3fd13c5bd844",
@@ -19055,7 +19055,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:af250ac5-ec66-403c-849b-47a98cb617a5": {
     "id": "modernliving:af250ac5-ec66-403c-849b-47a98cb617a5",
@@ -19162,7 +19162,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:8ef5575a-d5f5-4990-84c1-b251137bf02c": {
     "id": "modernliving:8ef5575a-d5f5-4990-84c1-b251137bf02c",
@@ -19265,7 +19265,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:0ad20fb8-c129-42f6-bd99-f01df8ba14f6": {
     "id": "modernliving:0ad20fb8-c129-42f6-bd99-f01df8ba14f6",
@@ -19369,7 +19369,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:c069916c-1adf-4bb0-bee6-b990c56d8127": {
     "id": "modernliving:c069916c-1adf-4bb0-bee6-b990c56d8127",
@@ -19478,7 +19478,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:5c2d27c5-6b04-48b9-b052-66d8fdc21cd0": {
     "id": "modernliving:5c2d27c5-6b04-48b9-b052-66d8fdc21cd0",
@@ -19586,7 +19586,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:d1fe657a-a9dc-497f-8828-4dcde20a1538": {
     "id": "modernliving:d1fe657a-a9dc-497f-8828-4dcde20a1538",
@@ -19693,7 +19693,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:a44a84b8-c737-4c30-8a49-c2110702cde9": {
     "id": "modernliving:a44a84b8-c737-4c30-8a49-c2110702cde9",
@@ -19760,7 +19760,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:7b960221-4509-484a-849e-30476559a52b": {
     "id": "modernliving:7b960221-4509-484a-849e-30476559a52b",
@@ -19868,7 +19868,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:7f967c5b-8c09-4ab7-aa04-b8a91804c0a4": {
     "id": "modernliving:7f967c5b-8c09-4ab7-aa04-b8a91804c0a4",
@@ -19965,7 +19965,7 @@
     ],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:f74ae85d-e595-4240-bec3-f38b86e45616": {
     "id": "modernliving:f74ae85d-e595-4240-bec3-f38b86e45616",
@@ -20045,7 +20045,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:bcf3ace6-41fc-4102-bf7a-306f6533f557": {
     "id": "modernliving:bcf3ace6-41fc-4102-bf7a-306f6533f557",
@@ -20121,7 +20121,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:451db72d-31b5-4ee0-b8a3-4b4b93263fd2": {
     "id": "modernliving:451db72d-31b5-4ee0-b8a3-4b4b93263fd2",
@@ -20202,7 +20202,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:ef9cdbab-7257-48d9-99da-e279a97f980a": {
     "id": "modernliving:ef9cdbab-7257-48d9-99da-e279a97f980a",
@@ -20277,7 +20277,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:ec5befb8-1c92-4151-87ad-a7ef2d841ee2": {
     "id": "modernliving:ec5befb8-1c92-4151-87ad-a7ef2d841ee2",
@@ -20352,7 +20352,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:83881c19-f11a-49e3-9256-5549808bc971": {
     "id": "modernliving:83881c19-f11a-49e3-9256-5549808bc971",
@@ -20428,7 +20428,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:bda768ec-cf36-4b4e-9bb7-81afd86719b3": {
     "id": "modernliving:bda768ec-cf36-4b4e-9bb7-81afd86719b3",
@@ -20503,7 +20503,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:9456e4e2-88d2-43dc-a192-a017c71f4ad0": {
     "id": "modernliving:9456e4e2-88d2-43dc-a192-a017c71f4ad0",
@@ -20579,7 +20579,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:e1f24fc9-ad8d-455b-bdd3-31e8a3bc3591": {
     "id": "modernliving:e1f24fc9-ad8d-455b-bdd3-31e8a3bc3591",
@@ -20654,7 +20654,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:a8100066-f657-4086-81a1-7f580a71518b": {
     "id": "modernliving:a8100066-f657-4086-81a1-7f580a71518b",
@@ -20729,7 +20729,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:8f2154f1-c0cd-4c56-a5f3-777aba78f8f6": {
     "id": "modernliving:8f2154f1-c0cd-4c56-a5f3-777aba78f8f6",
@@ -20804,7 +20804,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:d693d342-0d8e-4ad8-9fa2-6ee8a7d77b53": {
     "id": "modernliving:d693d342-0d8e-4ad8-9fa2-6ee8a7d77b53",
@@ -20882,7 +20882,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:40b96f7f-baff-483f-84a7-41df75381bcd": {
     "id": "modernliving:40b96f7f-baff-483f-84a7-41df75381bcd",
@@ -20970,7 +20970,7 @@
     ],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Downtown"
   },
   "modernliving:bf06bfcb-534a-47e7-b9c1-35923e3de03e": {
     "id": "modernliving:bf06bfcb-534a-47e7-b9c1-35923e3de03e",
@@ -21032,7 +21032,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:3b62ce59-c783-474c-bec2-7bcbed4e6922": {
     "id": "modernliving:3b62ce59-c783-474c-bec2-7bcbed4e6922",
@@ -21094,7 +21094,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:de0d50c4-6b7b-4006-8f30-838643c1b265": {
     "id": "modernliving:de0d50c4-6b7b-4006-8f30-838643c1b265",
@@ -21169,7 +21169,7 @@
     ],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:7c9ffcf9-8871-4e5c-829d-5284a9896d51": {
     "id": "modernliving:7c9ffcf9-8871-4e5c-829d-5284a9896d51",
@@ -21249,7 +21249,7 @@
     ],
     "group_capacity": 13,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:0f228a4a-99cd-472a-bb21-2639b5dc7ab1": {
     "id": "modernliving:0f228a4a-99cd-472a-bb21-2639b5dc7ab1",
@@ -21321,7 +21321,7 @@
     ],
     "group_capacity": 18,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:91603761-0087-43b8-9859-641dce6dd26a": {
     "id": "modernliving:91603761-0087-43b8-9859-641dce6dd26a",
@@ -21390,7 +21390,7 @@
     ],
     "group_capacity": 12,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:275d38dc-8c35-4e75-9330-920ca19edf75": {
     "id": "modernliving:275d38dc-8c35-4e75-9330-920ca19edf75",
@@ -21469,7 +21469,7 @@
     ],
     "group_capacity": 8,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:3c7a6343-29e6-4351-8a01-47545eadcf94": {
     "id": "modernliving:3c7a6343-29e6-4351-8a01-47545eadcf94",
@@ -21543,7 +21543,7 @@
     ],
     "group_capacity": 17,
     "price_basis_guessed": false,
-    "area": null
+    "area": "West Campus"
   },
   "modernliving:e717a14f-da91-448b-970c-a5fd2b828148": {
     "id": "modernliving:e717a14f-da91-448b-970c-a5fd2b828148",
@@ -21610,7 +21610,7 @@
     ],
     "group_capacity": 14,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:e36d748d-2a02-4da3-b0cf-ad97f0aeb271": {
     "id": "modernliving:e36d748d-2a02-4da3-b0cf-ad97f0aeb271",
@@ -21671,7 +21671,7 @@
     ],
     "group_capacity": null,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:69a33637-d3c7-4898-b14c-93ed9134896f": {
     "id": "modernliving:69a33637-d3c7-4898-b14c-93ed9134896f",
@@ -21755,7 +21755,7 @@
     "data_quality_flags": [],
     "group_capacity": 8,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:85078cfd-5d6e-41c5-b22f-6036e5891c7d": {
     "id": "modernliving:85078cfd-5d6e-41c5-b22f-6036e5891c7d",
@@ -21835,7 +21835,7 @@
     "data_quality_flags": [],
     "group_capacity": 10,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:dd6894ce-53a6-4c2c-9412-24d6a5706a27": {
     "id": "modernliving:dd6894ce-53a6-4c2c-9412-24d6a5706a27",
@@ -21910,7 +21910,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:786f5331-0fdc-4868-8371-d6bdf79b44d9": {
     "id": "modernliving:786f5331-0fdc-4868-8371-d6bdf79b44d9",
@@ -21969,7 +21969,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:0a371844-ae08-48c5-ad08-30166c6e2456": {
     "id": "modernliving:0a371844-ae08-48c5-ad08-30166c6e2456",
@@ -22030,7 +22030,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:511fae3f-d9b3-40a2-b2f6-90385994a84b": {
     "id": "modernliving:511fae3f-d9b3-40a2-b2f6-90385994a84b",
@@ -22105,7 +22105,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:ba0cd3cf-b92c-43a8-94af-6a903e494a3e": {
     "id": "modernliving:ba0cd3cf-b92c-43a8-94af-6a903e494a3e",
@@ -22177,7 +22177,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:6b523cdb-5b13-4e68-b9fe-b51d4053c294": {
     "id": "modernliving:6b523cdb-5b13-4e68-b9fe-b51d4053c294",
@@ -22249,7 +22249,7 @@
     "data_quality_flags": [],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:647536ae-1b19-423f-aad7-a8e9f1523233": {
     "id": "modernliving:647536ae-1b19-423f-aad7-a8e9f1523233",
@@ -22322,7 +22322,7 @@
     "data_quality_flags": [],
     "group_capacity": 2,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:5e7374c2-c2d5-447a-8f06-d7d43535f3bd": {
     "id": "modernliving:5e7374c2-c2d5-447a-8f06-d7d43535f3bd",
@@ -22395,7 +22395,7 @@
     "data_quality_flags": [],
     "group_capacity": 3,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:432f3b2d-b7d1-44dc-b316-d2994786829c": {
     "id": "modernliving:432f3b2d-b7d1-44dc-b316-d2994786829c",
@@ -22465,7 +22465,7 @@
     "data_quality_flags": [],
     "group_capacity": 5,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:668dd813-a740-4ac0-b56f-b9193ed1e1c5": {
     "id": "modernliving:668dd813-a740-4ac0-b56f-b9193ed1e1c5",
@@ -22538,7 +22538,7 @@
     "data_quality_flags": [],
     "group_capacity": 5,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:853e0e9e-5dd2-48ff-b7cd-f1e8bf4f79f3": {
     "id": "modernliving:853e0e9e-5dd2-48ff-b7cd-f1e8bf4f79f3",
@@ -22609,7 +22609,7 @@
     "data_quality_flags": [],
     "group_capacity": 4,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:0e15446b-f498-46ea-b56f-7dc5c8bdd895": {
     "id": "modernliving:0e15446b-f498-46ea-b56f-7dc5c8bdd895",
@@ -22681,7 +22681,7 @@
     ],
     "group_capacity": 18,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   },
   "modernliving:d36944bf-7260-4357-b273-265dcf8c493b": {
     "id": "modernliving:d36944bf-7260-4357-b273-265dcf8c493b",
@@ -22746,6 +22746,6 @@
     ],
     "group_capacity": 1,
     "price_basis_guessed": false,
-    "area": null
+    "area": "Collegetown"
   }
 }

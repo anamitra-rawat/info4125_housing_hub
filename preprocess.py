@@ -9,6 +9,21 @@ DEFAULT_OUTPUT = ROOT / 'data/listings_processed.json'
 COMMERCIAL_IDS = {'csp:76905', 'csp:78634'}
 
 
+def infer_area(latitude, longitude):
+    """Map Ithaca/Cornell coordinates to one of the five housing areas."""
+    if latitude is None or longitude is None:
+        return None
+    if (latitude >= 42.4510 and longitude >= -76.4955) or latitude >= 42.4580:
+        return 'North Campus'
+    if latitude < 42.4375:
+        return 'South Campus'
+    if longitude >= -76.4908 and latitude <= 42.4430:
+        return 'Collegetown'
+    if longitude >= -76.4945 and latitude >= 42.4415:
+        return 'West Campus'
+    return 'Downtown'
+
+
 def process_listings(rows):
     listings = {}
     for row in rows:
@@ -45,7 +60,7 @@ def process_listings(rows):
         listing['group_capacity'] = capacity
         listing['price_basis_guessed'] = 'price_basis_guessed' in listing['data_quality_flags']
         listing['title'] = listing.get('title') or listing.get('address')
-        listing['area'] = listing.get('area')
+        listing['area'] = listing.get('area') or infer_area(listing.get('latitude'), listing.get('longitude'))
         listings[listing_id] = listing
     return listings
 

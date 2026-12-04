@@ -189,98 +189,6 @@ function QuickSelect({ label, placeholder, value, options, onChange }: {
   );
 }
 
-function LeaseDateSelect({ moveIn, moveOut, onMoveIn, onMoveOut }: {
-  moveIn: string;
-  moveOut: string;
-  onMoveIn: (value: string) => void;
-  onMoveOut: (value: string) => void;
-}) {
-  const [open, setOpen] = useState(false);
-  const [direction, setDirection] = useState<"down" | "up">("down");
-  const [draftStart, setDraftStart] = useState(moveIn);
-  const [draftEnd, setDraftEnd] = useState(moveOut);
-  const ref = useRef<HTMLDivElement>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
-  const value = moveIn || moveOut ? `${moveIn || "Any start"} – ${moveOut || "Any end"}` : "";
-
-  const updateDirection = (height?: number) => {
-    if (!ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const menuHeight = height ?? menuRef.current?.getBoundingClientRect().height ?? 260;
-    const roomBelow = window.innerHeight - rect.bottom - 12;
-    const roomAbove = rect.top - 56;
-    setDirection(roomBelow < menuHeight && roomAbove > roomBelow ? "up" : "down");
-  };
-
-  useEffect(() => {
-    if (!open) return;
-    setDraftStart(moveIn);
-    setDraftEnd(moveOut);
-    updateDirection();
-    const close = (event: MouseEvent) => {
-      if (!ref.current?.contains(event.target as Node)) setOpen(false);
-    };
-    const reposition = () => updateDirection();
-    document.addEventListener("mousedown", close);
-    window.addEventListener("resize", reposition);
-    window.addEventListener("scroll", reposition, true);
-    return () => {
-      document.removeEventListener("mousedown", close);
-      window.removeEventListener("resize", reposition);
-      window.removeEventListener("scroll", reposition, true);
-    };
-  }, [open, moveIn, moveOut]);
-
-  const toggleOpen = () => {
-    if (open) {
-      setOpen(false);
-      return;
-    }
-    updateDirection(300);
-    setOpen(true);
-  };
-
-  const apply = () => {
-    onMoveIn(draftStart);
-    onMoveOut(draftEnd);
-    setOpen(false);
-  };
-
-  return (
-    <div
-      className={`quick-select lease-date-select ${open ? "open" : ""} ${direction === "up" ? "open-up" : ""}`}
-      ref={ref}
-      onClick={(event) => {
-        if ((event.target as HTMLElement).closest(".lease-date-menu")) return;
-        toggleOpen();
-      }}
-    >
-      <span>Lease dates</span>
-      <button type="button" className={value ? "has-value" : ""} aria-haspopup="dialog" aria-expanded={open}>
-        {value || "Select dates"}
-      </button>
-      {open && (
-        <div className="lease-date-menu" role="dialog" aria-label="Choose lease dates" ref={menuRef}>
-          <div className="lease-date-columns">
-            <fieldset>
-              <legend>Move-in</legend>
-              {Object.keys(leaseStartMonths).map((option) => <button type="button" className={draftStart === option ? "selected" : ""} key={option} onClick={() => setDraftStart(option)}>{option}</button>)}
-            </fieldset>
-            <fieldset>
-              <legend>Move-out</legend>
-              {Object.keys(leaseEndMonths).map((option) => <button type="button" className={draftEnd === option ? "selected" : ""} key={option} onClick={() => setDraftEnd(option)}>{option}</button>)}
-            </fieldset>
-          </div>
-          <div className="lease-date-actions">
-            <button type="button" onClick={() => { setDraftStart(""); setDraftEnd(""); }}>Reset</button>
-            <button type="button" onClick={apply}>Apply</button>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
 function Logo({ onClick, header = false }: { onClick: () => void; header?: boolean }) {
   return (
     <button className="brand" onClick={onClick} aria-label="Ithaca Rental Finder home">
@@ -595,12 +503,10 @@ function ListingCard({ listing, saved, onSave, onView }: { listing: Listing; sav
 function Home({ onSearch, view, saved, toggle }: { onSearch: (selection: Partial<FilterState>) => void; view: (l: Listing) => void; saved: Set<string>; toggle: (id: string) => void }) {
   const [location, setLocation] = useState("");
   const [moveIn, setMoveIn] = useState("");
-  const [moveOut, setMoveOut] = useState("");
   const [budget, setBudget] = useState("");
   const search = () => onSearch({
     prices: budget ? [budget] : [],
     leaseStarts: moveIn ? [moveIn] : [],
-    leaseEnds: moveOut ? [moveOut] : [],
     areas: location ? [location] : [],
   });
   return (
@@ -618,7 +524,7 @@ function Home({ onSearch, view, saved, toggle }: { onSearch: (selection: Partial
         </div>
         <form className="quick-search" onSubmit={(e) => { e.preventDefault(); search(); }}>
           <QuickSelect label="Area" placeholder="Choose area" value={location} options={areas} onChange={setLocation} />
-          <LeaseDateSelect moveIn={moveIn} moveOut={moveOut} onMoveIn={setMoveIn} onMoveOut={setMoveOut} />
+          <QuickSelect label="Lease start" placeholder="Move-in month" value={moveIn} options={Object.keys(leaseStartMonths)} onChange={setMoveIn} />
           <QuickSelect label="Budget" placeholder="Choose budget" value={budget} options={Object.keys(priceBuckets)} onChange={setBudget} />
           <Button type="submit" className="search-submit"><Icon name="search" /> Search</Button>
         </form>
@@ -759,6 +665,7 @@ function ListingsPage({ saved, toggle, view, filters, setFilters }: {
           <div className="filter-section-label"><span>Hard filters</span><small>Must match</small></div>
           <label className="group-filter">Group size<select value={groupSize} onChange={(e) => { setGroupSize(e.target.value); setPage(1); }}><option value="">Any group size</option>{Array.from({ length: 19 }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n} {n === 1 ? "person" : "people"}</option>)}</select></label>
           <p className="filter-note">Capacity assumes one person per bedroom. Rooms and studios fit one.</p>
+          <CheckboxGroup title="Area" options={areas} selected={filters.areas} toggle={(v) => update("areas", v)} />
           <CheckboxGroup title="Price per person" options={Object.keys(priceBuckets)} selected={filters.prices} toggle={(v) => update("prices", v)} />
           <CheckboxGroup title="Bedrooms" options={["Studio", "1", "2", "3", "4+"]} selected={filters.bedrooms} toggle={(v) => update("bedrooms", v)} />
           <CheckboxGroup title="Bathrooms" options={["1", "2", "3+"]} selected={filters.bathrooms} toggle={(v) => update("bathrooms", v)} />

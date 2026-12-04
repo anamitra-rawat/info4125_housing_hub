@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { CircleMarker, MapContainer, Popup, TileLayer } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 
@@ -316,6 +316,98 @@ function SaveButton({ saved, toggle, label = false }: { saved: boolean; toggle: 
   );
 }
 
+const QuickViewContext = createContext<(listing: Listing) => void>(() => {});
+
+function QuickView({ listing, saved, toggle, close, viewDetails }: {
+  listing: Listing;
+  saved: boolean;
+  toggle: () => void;
+  close: () => void;
+  viewDetails: () => void;
+}) {
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
+  const photos = listing.photos;
+  const features = [...listing.amenities, ...listing.utilities];
+
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") close();
+      if (event.key !== "Tab" || !panelRef.current) return;
+      const focusable = panelRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])');
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+      opener?.focus();
+    };
+  }, [close]);
+
+  return (
+    <div className="quick-view-layer">
+      <div className="quick-view-backdrop" onClick={close} />
+      <aside className="quick-view" ref={panelRef} role="dialog" aria-modal="true" aria-labelledby="quick-view-title">
+        <div className="quick-view-top">
+          <span className="eyebrow">Quick view</span>
+          <button ref={closeRef} className="quick-view-close" type="button" onClick={close} aria-label="Close quick view"><Icon name="close" /></button>
+        </div>
+        <div className="quick-view-scroll">
+          <div className="quick-view-photo">
+            <ListingPhoto key={photos[photoIndex]} url={photos[photoIndex]} alt={`Photo ${photoIndex + 1} of ${listing.address}`} />
+            <div className="card-badges"><span className="badge">{listing.type}</span>{listing.availableNow && <span className="availability-tag">Available now</span>}</div>
+          </div>
+          {photos.length > 1 && (
+            <div className="quick-view-thumbs" aria-label="Choose photo">
+              {photos.slice(0, 6).map((url, index) => (
+                <button key={url} type="button" className={index === photoIndex ? "active" : ""} onClick={() => setPhotoIndex(index)} aria-label={`Show photo ${index + 1}`} aria-pressed={index === photoIndex}>
+                  <ListingPhoto url={url} alt="" lazy />
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="quick-view-body">
+            <h2 id="quick-view-title">{listing.title}</h2>
+            <p className="location"><Icon name="pin" size={17} />{listing.address}, {listing.city}, NY</p>
+            <p className="quick-view-price"><strong>{money(listing.price)}</strong> / person / month</p>
+            <p className="quick-view-total">{money(listing.totalRent)} total monthly rent{listing.priceGuessed && " · per-person price estimated"}</p>
+            <div className="quick-view-facts">
+              <div><strong>{listing.beds === 0 ? "Studio" : listing.beds ?? "—"}</strong><span>bedrooms</span></div>
+              <div><strong>{listing.baths ?? "—"}</strong><span>bathrooms</span></div>
+              <div><strong>{listing.length === null ? "—" : `${listing.length} mo.`}</strong><span>lease</span></div>
+            </div>
+            <p className="dates"><Icon name="calendar" size={18} />{listing.start} – {listing.end}</p>
+            <dl className="quick-view-list">
+              <div><dt>Furnished</dt><dd>{yesNo(listing.furnished)}</dd></div>
+              <div><dt>Pets allowed</dt><dd>{yesNo(listing.pets)}</dd></div>
+              <div><dt>Parking</dt><dd>{yesNo(listing.parking)}</dd></div>
+              <div><dt>Laundry</dt><dd>{listing.laundry ?? "Contact management"}</dd></div>
+            </dl>
+            {features.length > 0 && <div className="quick-view-chips">{features.map((feature) => <span key={feature}>{feature}</span>)}</div>}
+          </div>
+        </div>
+        <div className="quick-view-actions">
+          <button className="btn btn-primary" type="button" onClick={viewDetails}>View full details <Icon name="arrow" /></button>
+          <div>
+            <SaveButton saved={saved} toggle={toggle} label />
+            <a className="btn btn-secondary" href={listing.sourceUrl} target="_blank" rel="noreferrer">Original listing</a>
+          </div>
+          <small>via {listing.source} · verify details with the source</small>
+        </div>
+      </aside>
+    </div>
+  );
+}
+
 function ListingCard({ listing, saved, onSave, onView }: { listing: Listing; saved: boolean; onSave: () => void; onView: () => void }) {
   const chips = [...listing.amenities, ...listing.utilities].slice(0, 3);
   const more = listing.amenities.length + listing.utilities.length - chips.length;
@@ -324,6 +416,7 @@ function ListingCard({ listing, saved, onSave, onView }: { listing: Listing; sav
   const [amenitiesHovered, setAmenitiesHovered] = useState(false);
   const amenitiesRef = useRef<HTMLDivElement>(null);
   const amenitiesVisible = amenitiesPinned || amenitiesHovered;
+  const openQuickView = useContext(QuickViewContext);
 
   useEffect(() => {
     if (!amenitiesPinned) return;
@@ -347,6 +440,7 @@ function ListingCard({ listing, saved, onSave, onView }: { listing: Listing; sav
         <ListingPhoto key={listing.photos[0]} url={listing.photos[0]} alt={`Photo of ${listing.address}`} lazy />
         <div className="card-badges"><a className="badge" href={listing.sourceUrl} target="_blank" rel="noreferrer" aria-label={`${listing.type} — view original listing (opens in new tab)`}>{listing.type}</a>{listing.availableNow && <span className="availability-tag" title={`Available at time of collection. ${listing.updated}`}>Available now</span>}</div>
         <SaveButton saved={saved} toggle={onSave} />
+        <button className="quick-view-trigger" type="button" onClick={() => openQuickView(listing)} aria-haspopup="dialog" aria-label={`Quick view: ${listing.title}`}>Quick view</button>
       </div>
       <div className="card-body">
         <div className="card-heading">
@@ -739,6 +833,8 @@ export default function App() {
   const [saved, setSaved] = useState<Set<string>>(new Set());
   const [previousPage, setPreviousPage] = useState<Page>("listings");
   const [filters, setFilters] = useState<FilterState>(emptyFilters);
+  const [quickView, setQuickView] = useState<Listing | null>(null);
+  const closeQuickView = useCallback(() => setQuickView(null), []);
   useEffect(() => {
     if (!window.location.hash) window.history.replaceState(null, "", routeFor(page, selected));
     const syncRoute = () => {
@@ -768,6 +864,7 @@ export default function App() {
   };
   const toggle = (id: string) => setSaved((current) => { const next = new Set(current); next.has(id) ? next.delete(id) : next.add(id); return next; });
   return (
+    <QuickViewContext.Provider value={setQuickView}>
     <div className="app">
       <Nav page={page} navigate={navigate} savedCount={saved.size} />
       {page === "home" && <Home onSearch={search} view={view} saved={saved} toggle={toggle} />}
@@ -776,6 +873,8 @@ export default function App() {
       {page === "saved" && <SavedPage savedListings={listings.filter((l) => saved.has(l.id))} toggle={toggle} view={view} browse={() => navigate("listings")} />}
       {page === "about" && <About browse={() => navigate("listings")} />}
       <Footer navigate={navigate} />
+      {quickView && <QuickView listing={quickView} saved={saved.has(quickView.id)} toggle={() => toggle(quickView.id)} close={closeQuickView} viewDetails={() => { setQuickView(null); view(quickView); }} />}
     </div>
+    </QuickViewContext.Provider>
   );
 }

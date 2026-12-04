@@ -292,12 +292,15 @@ h1, h2 { font-family: var(--serif); font-weight: 400; }
 .values article { border-left: 1px solid var(--line); padding: 0 2.5rem; }
 .values article:first-child { border-left: 0; padding-left: 0; }
 
-footer { background: var(--ink); color: white; display: grid; gap: 4rem; grid-template-columns: 1.5fr .5fr 1fr; padding: 4.5rem 7% 2rem; }
+footer { background: var(--ink); color: white; display: grid; gap: 4rem; grid-template-columns: 1.5fr .5fr 1fr 1fr; padding: 4.5rem 7% 2rem; }
 footer .brand { color: white; }
 footer .brand-logo { filter: brightness(0) invert(1); }
 footer > div > p { color: #b8aeaa; font-size: .75rem; line-height: 1.7; margin-top: 1.2rem; max-width: 330px; }
 footer > div > strong { color: #dbc5bf; display: block; font-size: .67rem; letter-spacing: .12em; margin-bottom: 1rem; text-transform: uppercase; }
 footer > div > button { background: none; border: 0; color: #c8bfbb; display: block; font-size: .75rem; padding: .35rem 0; }
+footer .footer-contact a { color: #c8bfbb; display: block; font-size: .75rem; padding: .35rem 0; text-decoration: none; }
+footer .footer-contact a:hover, footer .footer-contact a:focus-visible { color: white; text-decoration: underline; }
+footer .footer-contact p { margin: 0 0 .6rem; }
 footer > small { border-top: 1px solid #4b4441; color: #8d8582; font-size: .6rem; grid-column: 1 / -1; padding-top: 1.5rem; }
 
 @media (max-width: 1080px) {

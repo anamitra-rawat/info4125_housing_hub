@@ -717,7 +717,7 @@ function About({ browse }: { browse: () => void }) {
 }
 
 function Footer({ navigate }: { navigate: (p: Page) => void }) {
-  return <footer><div><Logo onClick={() => navigate("home")} /><p>Off-campus rental and sublet listings for Ithaca.</p></div><div><strong>Explore</strong><button onClick={() => navigate("listings")}>Listings</button><button onClick={() => navigate("saved")}>Saved</button><button onClick={() => navigate("about")}>About</button></div><div><strong>Listings</strong><p>Verify price, availability, lease terms, and fees with the original publisher.</p></div><small>© 2026 Ithaca Rental Finder</small></footer>;
+  return <footer><div><Logo onClick={() => navigate("home")} /><p>Off-campus rental and sublet listings for Ithaca.</p></div><div><strong>Explore</strong><button onClick={() => navigate("listings")}>Listings</button><button onClick={() => navigate("saved")}>Saved</button><button onClick={() => navigate("about")}>About</button></div><div><strong>Listings</strong><p>Verify price, availability, lease terms, and fees with the original publisher.</p></div><div className="footer-contact"><strong>Contact</strong><p>Questions, corrections, or a listing to report? Get in touch.</p><a href="mailto:customerservice@ithacarentalfinder.com">customerservice@ithacarentalfinder.com</a></div><small>© 2026 Ithaca Rental Finder</small></footer>;
 }
 
 function readRoute() {
